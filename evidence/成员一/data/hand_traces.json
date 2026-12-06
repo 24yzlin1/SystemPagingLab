@@ -1,0 +1,1013 @@
+{
+  "meta": {
+    "title": "成员一 · 12 步短例人工推演记录（机器可读）",
+    "author": "成员一",
+    "duty": "模型与指标 · 人工推演（FIFO / LRU 12 步短例）",
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      5,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "framesCompared": [
+      3,
+      4
+    ],
+    "algorithms": [
+      "fifo",
+      "lru"
+    ],
+    "accessCount": 12,
+    "metricRef": "evidence/成员一/01_模型与指标口径.md",
+    "handTableRef": "evidence/成员一/03_12步手推表.md",
+    "verificationCommand": "node evidence/成员一/tools/verify_hand_table.js",
+    "purpose": "作为成员一人工推演表的机器可读记录，并按本组声明规则逐格复算核对；正式程序的原始输出由成员二/三提供后需再做一次交叉核对。",
+    "notes": [
+      "页框数组按页框编号 0..F-1 排列，null 表示空页框。",
+      "faultCountSoFar 为截至本次访问的累计缺页次数。",
+      "fifo 记录的 queue 为装入顺序（最早→最新）；lru 记录 recency 为最近使用顺序（最久→最近）。",
+      "本文件只覆盖手推范围（F=3、F=4，FIFO 与 LRU）；Clock 的逐步轨迹由成员三实现后提交，不在成员一的手推证据内。"
+    ],
+    "note": "作为成员一 12 步人工推演表的机器可读记录，并按声明规则逐格复算核对；正式程序的原始输出由成员二/三提供后需再做一次交叉核对。"
+  },
+  "traces": {
+    "fifo": {
+      "3": {
+        "algorithm": "fifo",
+        "frames": 3,
+        "sequence": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "steps": [
+          {
+            "visit": 1,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1
+            ],
+            "framesAfter": [
+              1,
+              null,
+              null
+            ],
+            "faultCountSoFar": 1
+          },
+          {
+            "visit": 2,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              null
+            ],
+            "faultCountSoFar": 2
+          },
+          {
+            "visit": 3,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3
+            ],
+            "faultCountSoFar": 3
+          },
+          {
+            "visit": 4,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 1,
+            "queue": [
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              4,
+              2,
+              3
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 5,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": 2,
+            "queue": [
+              3,
+              4,
+              1
+            ],
+            "framesAfter": [
+              4,
+              1,
+              3
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 6,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": 3,
+            "queue": [
+              4,
+              1,
+              2
+            ],
+            "framesAfter": [
+              4,
+              1,
+              2
+            ],
+            "faultCountSoFar": 6
+          },
+          {
+            "visit": 7,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 4,
+            "queue": [
+              1,
+              2,
+              5
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 8,
+            "page": 1,
+            "result": "hit",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              5
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 9,
+            "page": 2,
+            "result": "hit",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              5
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 10,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": 1,
+            "queue": [
+              2,
+              5,
+              3
+            ],
+            "framesAfter": [
+              5,
+              3,
+              2
+            ],
+            "faultCountSoFar": 8
+          },
+          {
+            "visit": 11,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 2,
+            "queue": [
+              5,
+              3,
+              4
+            ],
+            "framesAfter": [
+              5,
+              3,
+              4
+            ],
+            "faultCountSoFar": 9
+          },
+          {
+            "visit": 12,
+            "page": 5,
+            "result": "hit",
+            "evictedPage": null,
+            "queue": [
+              5,
+              3,
+              4
+            ],
+            "framesAfter": [
+              5,
+              3,
+              4
+            ],
+            "faultCountSoFar": 9
+          }
+        ],
+        "stats": {
+          "accesses": 12,
+          "hits": 3,
+          "faults": 9,
+          "evictions": 6,
+          "faultRate": 0.75,
+          "hitRate": 0.25,
+          "faultRatePercent": "75.00%",
+          "hitRatePercent": "25.00%"
+        }
+      },
+      "4": {
+        "algorithm": "fifo",
+        "frames": 4,
+        "sequence": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "steps": [
+          {
+            "visit": 1,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1
+            ],
+            "framesAfter": [
+              1,
+              null,
+              null,
+              null
+            ],
+            "faultCountSoFar": 1
+          },
+          {
+            "visit": 2,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              null,
+              null
+            ],
+            "faultCountSoFar": 2
+          },
+          {
+            "visit": 3,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              null
+            ],
+            "faultCountSoFar": 3
+          },
+          {
+            "visit": 4,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 5,
+            "page": 1,
+            "result": "hit",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 6,
+            "page": 2,
+            "result": "hit",
+            "evictedPage": null,
+            "queue": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 7,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 1,
+            "queue": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "framesAfter": [
+              5,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 8,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": 2,
+            "queue": [
+              3,
+              4,
+              5,
+              1
+            ],
+            "framesAfter": [
+              5,
+              1,
+              3,
+              4
+            ],
+            "faultCountSoFar": 6
+          },
+          {
+            "visit": 9,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": 3,
+            "queue": [
+              4,
+              5,
+              1,
+              2
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2,
+              4
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 10,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": 4,
+            "queue": [
+              5,
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2,
+              3
+            ],
+            "faultCountSoFar": 8
+          },
+          {
+            "visit": 11,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 5,
+            "queue": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              4,
+              1,
+              2,
+              3
+            ],
+            "faultCountSoFar": 9
+          },
+          {
+            "visit": 12,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 1,
+            "queue": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "framesAfter": [
+              4,
+              5,
+              2,
+              3
+            ],
+            "faultCountSoFar": 10
+          }
+        ],
+        "stats": {
+          "accesses": 12,
+          "hits": 2,
+          "faults": 10,
+          "evictions": 6,
+          "faultRate": 0.8333,
+          "hitRate": 0.1667,
+          "faultRatePercent": "83.33%",
+          "hitRatePercent": "16.67%"
+        }
+      }
+    },
+    "lru": {
+      "3": {
+        "algorithm": "lru",
+        "frames": 3,
+        "sequence": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "steps": [
+          {
+            "visit": 1,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1
+            ],
+            "framesAfter": [
+              1,
+              null,
+              null
+            ],
+            "faultCountSoFar": 1
+          },
+          {
+            "visit": 2,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              null
+            ],
+            "faultCountSoFar": 2
+          },
+          {
+            "visit": 3,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3
+            ],
+            "faultCountSoFar": 3
+          },
+          {
+            "visit": 4,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 1,
+            "recency": [
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              4,
+              2,
+              3
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 5,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": 2,
+            "recency": [
+              3,
+              4,
+              1
+            ],
+            "framesAfter": [
+              4,
+              1,
+              3
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 6,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": 3,
+            "recency": [
+              4,
+              1,
+              2
+            ],
+            "framesAfter": [
+              4,
+              1,
+              2
+            ],
+            "faultCountSoFar": 6
+          },
+          {
+            "visit": 7,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 4,
+            "recency": [
+              1,
+              2,
+              5
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 8,
+            "page": 1,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              2,
+              5,
+              1
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 9,
+            "page": 2,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              5,
+              1,
+              2
+            ],
+            "framesAfter": [
+              5,
+              1,
+              2
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 10,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": 5,
+            "recency": [
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              3,
+              1,
+              2
+            ],
+            "faultCountSoFar": 8
+          },
+          {
+            "visit": 11,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 1,
+            "recency": [
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              3,
+              4,
+              2
+            ],
+            "faultCountSoFar": 9
+          },
+          {
+            "visit": 12,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 2,
+            "recency": [
+              3,
+              4,
+              5
+            ],
+            "framesAfter": [
+              3,
+              4,
+              5
+            ],
+            "faultCountSoFar": 10
+          }
+        ],
+        "stats": {
+          "accesses": 12,
+          "hits": 2,
+          "faults": 10,
+          "evictions": 7,
+          "faultRate": 0.8333,
+          "hitRate": 0.1667,
+          "faultRatePercent": "83.33%",
+          "hitRatePercent": "16.67%"
+        }
+      },
+      "4": {
+        "algorithm": "lru",
+        "frames": 4,
+        "sequence": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "steps": [
+          {
+            "visit": 1,
+            "page": 1,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1
+            ],
+            "framesAfter": [
+              1,
+              null,
+              null,
+              null
+            ],
+            "faultCountSoFar": 1
+          },
+          {
+            "visit": 2,
+            "page": 2,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              null,
+              null
+            ],
+            "faultCountSoFar": 2
+          },
+          {
+            "visit": 3,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              null
+            ],
+            "faultCountSoFar": 3
+          },
+          {
+            "visit": 4,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": null,
+            "recency": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 5,
+            "page": 1,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              2,
+              3,
+              4,
+              1
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 6,
+            "page": 2,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              3,
+              4,
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "faultCountSoFar": 4
+          },
+          {
+            "visit": 7,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 3,
+            "recency": [
+              4,
+              1,
+              2,
+              5
+            ],
+            "framesAfter": [
+              1,
+              2,
+              5,
+              4
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 8,
+            "page": 1,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              4,
+              2,
+              5,
+              1
+            ],
+            "framesAfter": [
+              1,
+              2,
+              5,
+              4
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 9,
+            "page": 2,
+            "result": "hit",
+            "evictedPage": null,
+            "recency": [
+              4,
+              5,
+              1,
+              2
+            ],
+            "framesAfter": [
+              1,
+              2,
+              5,
+              4
+            ],
+            "faultCountSoFar": 5
+          },
+          {
+            "visit": 10,
+            "page": 3,
+            "result": "fault",
+            "evictedPage": 4,
+            "recency": [
+              5,
+              1,
+              2,
+              3
+            ],
+            "framesAfter": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "faultCountSoFar": 6
+          },
+          {
+            "visit": 11,
+            "page": 4,
+            "result": "fault",
+            "evictedPage": 5,
+            "recency": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "framesAfter": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "faultCountSoFar": 7
+          },
+          {
+            "visit": 12,
+            "page": 5,
+            "result": "fault",
+            "evictedPage": 1,
+            "recency": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "framesAfter": [
+              5,
+              2,
+              4,
+              3
+            ],
+            "faultCountSoFar": 8
+          }
+        ],
+        "stats": {
+          "accesses": 12,
+          "hits": 4,
+          "faults": 8,
+          "evictions": 4,
+          "faultRate": 0.6667,
+          "hitRate": 0.3333,
+          "faultRatePercent": "66.67%",
+          "hitRatePercent": "33.33%"
+        }
+      }
+    }
+  }
+}

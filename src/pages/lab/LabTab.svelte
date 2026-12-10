@@ -1,8 +1,8 @@
 <script lang="ts">
-  import HypothesisVote from "$lib/components/lab/HypothesisVote.svelte";
-  import MetricGlossary from "$lib/components/lab/MetricGlossary.svelte";
-  import ObservationPoints from "$lib/components/lab/ObservationPoints.svelte";
-  import StepCapsules from "$lib/components/lab/StepCapsules.svelte";
+  import HypothesisVote from "@/pages/lab/HypothesisVote.svelte";
+  import MetricGlossary from "@/pages/lab/MetricGlossary.svelte";
+  import ObservationPoints from "@/pages/lab/ObservationPoints.svelte";
+  import StepCapsules from "@/pages/lab/StepCapsules.svelte";
 </script>
 
 <div class="space-y-4 px-6 py-4">

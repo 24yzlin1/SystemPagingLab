@@ -2,11 +2,8 @@
   import { Badge } from "$lib/components/ui/badge/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
   import { Separator } from "$lib/components/ui/separator/index.js";
-  import {
-    METRIC_DEFINITIONS,
-    METRIC_INVARIANTS,
-  } from "$lib/paging/metrics.js";
-  import { MODEL_ASSUMPTIONS } from "$lib/paging/types.js";
+  import { METRIC_DEFINITIONS, METRIC_INVARIANTS } from "@/common/metrics.js";
+  import { MODEL_ASSUMPTIONS } from "@/common/types.js";
 
   /**
    * A2 指标口径卡（成员一）

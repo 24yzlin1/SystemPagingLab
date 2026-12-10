@@ -3,28 +3,9 @@
     "title": "成员一 · 12 步短例人工推演记录（机器可读）",
     "author": "成员一",
     "duty": "模型与指标 · 人工推演（FIFO / LRU 12 步短例）",
-    "sequence": [
-      1,
-      2,
-      3,
-      4,
-      1,
-      2,
-      5,
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
-    "framesCompared": [
-      3,
-      4
-    ],
-    "algorithms": [
-      "fifo",
-      "lru"
-    ],
+    "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
+    "framesCompared": [3, 4],
+    "algorithms": ["fifo", "lru"],
     "accessCount": 12,
     "metricRef": "evidence/成员一/01_模型与指标口径.md",
     "handTableRef": "evidence/成员一/03_12步手推表.md",
@@ -43,34 +24,15 @@
       "3": {
         "algorithm": "fifo",
         "frames": 3,
-        "sequence": [
-          1,
-          2,
-          3,
-          4,
-          1,
-          2,
-          5,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
+        "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
         "steps": [
           {
             "visit": 1,
             "page": 1,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1
-            ],
-            "framesAfter": [
-              1,
-              null,
-              null
-            ],
+            "queue": [1],
+            "framesAfter": [1, null, null],
             "faultCountSoFar": 1
           },
           {
@@ -78,15 +40,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              null
-            ],
+            "queue": [1, 2],
+            "framesAfter": [1, 2, null],
             "faultCountSoFar": 2
           },
           {
@@ -94,16 +49,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3
-            ],
+            "queue": [1, 2, 3],
+            "framesAfter": [1, 2, 3],
             "faultCountSoFar": 3
           },
           {
@@ -111,16 +58,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 1,
-            "queue": [
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              4,
-              2,
-              3
-            ],
+            "queue": [2, 3, 4],
+            "framesAfter": [4, 2, 3],
             "faultCountSoFar": 4
           },
           {
@@ -128,16 +67,8 @@
             "page": 1,
             "result": "fault",
             "evictedPage": 2,
-            "queue": [
-              3,
-              4,
-              1
-            ],
-            "framesAfter": [
-              4,
-              1,
-              3
-            ],
+            "queue": [3, 4, 1],
+            "framesAfter": [4, 1, 3],
             "faultCountSoFar": 5
           },
           {
@@ -145,16 +76,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": 3,
-            "queue": [
-              4,
-              1,
-              2
-            ],
-            "framesAfter": [
-              4,
-              1,
-              2
-            ],
+            "queue": [4, 1, 2],
+            "framesAfter": [4, 1, 2],
             "faultCountSoFar": 6
           },
           {
@@ -162,16 +85,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 4,
-            "queue": [
-              1,
-              2,
-              5
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "queue": [1, 2, 5],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -179,16 +94,8 @@
             "page": 1,
             "result": "hit",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              5
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "queue": [1, 2, 5],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -196,16 +103,8 @@
             "page": 2,
             "result": "hit",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              5
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "queue": [1, 2, 5],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -213,16 +112,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": 1,
-            "queue": [
-              2,
-              5,
-              3
-            ],
-            "framesAfter": [
-              5,
-              3,
-              2
-            ],
+            "queue": [2, 5, 3],
+            "framesAfter": [5, 3, 2],
             "faultCountSoFar": 8
           },
           {
@@ -230,16 +121,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 2,
-            "queue": [
-              5,
-              3,
-              4
-            ],
-            "framesAfter": [
-              5,
-              3,
-              4
-            ],
+            "queue": [5, 3, 4],
+            "framesAfter": [5, 3, 4],
             "faultCountSoFar": 9
           },
           {
@@ -247,16 +130,8 @@
             "page": 5,
             "result": "hit",
             "evictedPage": null,
-            "queue": [
-              5,
-              3,
-              4
-            ],
-            "framesAfter": [
-              5,
-              3,
-              4
-            ],
+            "queue": [5, 3, 4],
+            "framesAfter": [5, 3, 4],
             "faultCountSoFar": 9
           }
         ],
@@ -274,35 +149,15 @@
       "4": {
         "algorithm": "fifo",
         "frames": 4,
-        "sequence": [
-          1,
-          2,
-          3,
-          4,
-          1,
-          2,
-          5,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
+        "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
         "steps": [
           {
             "visit": 1,
             "page": 1,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1
-            ],
-            "framesAfter": [
-              1,
-              null,
-              null,
-              null
-            ],
+            "queue": [1],
+            "framesAfter": [1, null, null, null],
             "faultCountSoFar": 1
           },
           {
@@ -310,16 +165,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              null,
-              null
-            ],
+            "queue": [1, 2],
+            "framesAfter": [1, 2, null, null],
             "faultCountSoFar": 2
           },
           {
@@ -327,17 +174,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              null
-            ],
+            "queue": [1, 2, 3],
+            "framesAfter": [1, 2, 3, null],
             "faultCountSoFar": 3
           },
           {
@@ -345,18 +183,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "queue": [1, 2, 3, 4],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -364,18 +192,8 @@
             "page": 1,
             "result": "hit",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "queue": [1, 2, 3, 4],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -383,18 +201,8 @@
             "page": 2,
             "result": "hit",
             "evictedPage": null,
-            "queue": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "queue": [1, 2, 3, 4],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -402,18 +210,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 1,
-            "queue": [
-              2,
-              3,
-              4,
-              5
-            ],
-            "framesAfter": [
-              5,
-              2,
-              3,
-              4
-            ],
+            "queue": [2, 3, 4, 5],
+            "framesAfter": [5, 2, 3, 4],
             "faultCountSoFar": 5
           },
           {
@@ -421,18 +219,8 @@
             "page": 1,
             "result": "fault",
             "evictedPage": 2,
-            "queue": [
-              3,
-              4,
-              5,
-              1
-            ],
-            "framesAfter": [
-              5,
-              1,
-              3,
-              4
-            ],
+            "queue": [3, 4, 5, 1],
+            "framesAfter": [5, 1, 3, 4],
             "faultCountSoFar": 6
           },
           {
@@ -440,18 +228,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": 3,
-            "queue": [
-              4,
-              5,
-              1,
-              2
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2,
-              4
-            ],
+            "queue": [4, 5, 1, 2],
+            "framesAfter": [5, 1, 2, 4],
             "faultCountSoFar": 7
           },
           {
@@ -459,18 +237,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": 4,
-            "queue": [
-              5,
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2,
-              3
-            ],
+            "queue": [5, 1, 2, 3],
+            "framesAfter": [5, 1, 2, 3],
             "faultCountSoFar": 8
           },
           {
@@ -478,18 +246,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 5,
-            "queue": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              4,
-              1,
-              2,
-              3
-            ],
+            "queue": [1, 2, 3, 4],
+            "framesAfter": [4, 1, 2, 3],
             "faultCountSoFar": 9
           },
           {
@@ -497,18 +255,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 1,
-            "queue": [
-              2,
-              3,
-              4,
-              5
-            ],
-            "framesAfter": [
-              4,
-              5,
-              2,
-              3
-            ],
+            "queue": [2, 3, 4, 5],
+            "framesAfter": [4, 5, 2, 3],
             "faultCountSoFar": 10
           }
         ],
@@ -528,34 +276,15 @@
       "3": {
         "algorithm": "lru",
         "frames": 3,
-        "sequence": [
-          1,
-          2,
-          3,
-          4,
-          1,
-          2,
-          5,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
+        "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
         "steps": [
           {
             "visit": 1,
             "page": 1,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1
-            ],
-            "framesAfter": [
-              1,
-              null,
-              null
-            ],
+            "recency": [1],
+            "framesAfter": [1, null, null],
             "faultCountSoFar": 1
           },
           {
@@ -563,15 +292,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              null
-            ],
+            "recency": [1, 2],
+            "framesAfter": [1, 2, null],
             "faultCountSoFar": 2
           },
           {
@@ -579,16 +301,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3
-            ],
+            "recency": [1, 2, 3],
+            "framesAfter": [1, 2, 3],
             "faultCountSoFar": 3
           },
           {
@@ -596,16 +310,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 1,
-            "recency": [
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              4,
-              2,
-              3
-            ],
+            "recency": [2, 3, 4],
+            "framesAfter": [4, 2, 3],
             "faultCountSoFar": 4
           },
           {
@@ -613,16 +319,8 @@
             "page": 1,
             "result": "fault",
             "evictedPage": 2,
-            "recency": [
-              3,
-              4,
-              1
-            ],
-            "framesAfter": [
-              4,
-              1,
-              3
-            ],
+            "recency": [3, 4, 1],
+            "framesAfter": [4, 1, 3],
             "faultCountSoFar": 5
           },
           {
@@ -630,16 +328,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": 3,
-            "recency": [
-              4,
-              1,
-              2
-            ],
-            "framesAfter": [
-              4,
-              1,
-              2
-            ],
+            "recency": [4, 1, 2],
+            "framesAfter": [4, 1, 2],
             "faultCountSoFar": 6
           },
           {
@@ -647,16 +337,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 4,
-            "recency": [
-              1,
-              2,
-              5
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "recency": [1, 2, 5],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -664,16 +346,8 @@
             "page": 1,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              2,
-              5,
-              1
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "recency": [2, 5, 1],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -681,16 +355,8 @@
             "page": 2,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              5,
-              1,
-              2
-            ],
-            "framesAfter": [
-              5,
-              1,
-              2
-            ],
+            "recency": [5, 1, 2],
+            "framesAfter": [5, 1, 2],
             "faultCountSoFar": 7
           },
           {
@@ -698,16 +364,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": 5,
-            "recency": [
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              3,
-              1,
-              2
-            ],
+            "recency": [1, 2, 3],
+            "framesAfter": [3, 1, 2],
             "faultCountSoFar": 8
           },
           {
@@ -715,16 +373,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 1,
-            "recency": [
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              3,
-              4,
-              2
-            ],
+            "recency": [2, 3, 4],
+            "framesAfter": [3, 4, 2],
             "faultCountSoFar": 9
           },
           {
@@ -732,16 +382,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 2,
-            "recency": [
-              3,
-              4,
-              5
-            ],
-            "framesAfter": [
-              3,
-              4,
-              5
-            ],
+            "recency": [3, 4, 5],
+            "framesAfter": [3, 4, 5],
             "faultCountSoFar": 10
           }
         ],
@@ -759,35 +401,15 @@
       "4": {
         "algorithm": "lru",
         "frames": 4,
-        "sequence": [
-          1,
-          2,
-          3,
-          4,
-          1,
-          2,
-          5,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
+        "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
         "steps": [
           {
             "visit": 1,
             "page": 1,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1
-            ],
-            "framesAfter": [
-              1,
-              null,
-              null,
-              null
-            ],
+            "recency": [1],
+            "framesAfter": [1, null, null, null],
             "faultCountSoFar": 1
           },
           {
@@ -795,16 +417,8 @@
             "page": 2,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              null,
-              null
-            ],
+            "recency": [1, 2],
+            "framesAfter": [1, 2, null, null],
             "faultCountSoFar": 2
           },
           {
@@ -812,17 +426,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              null
-            ],
+            "recency": [1, 2, 3],
+            "framesAfter": [1, 2, 3, null],
             "faultCountSoFar": 3
           },
           {
@@ -830,18 +435,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": null,
-            "recency": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "recency": [1, 2, 3, 4],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -849,18 +444,8 @@
             "page": 1,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              2,
-              3,
-              4,
-              1
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "recency": [2, 3, 4, 1],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -868,18 +453,8 @@
             "page": 2,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              3,
-              4,
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              3,
-              4
-            ],
+            "recency": [3, 4, 1, 2],
+            "framesAfter": [1, 2, 3, 4],
             "faultCountSoFar": 4
           },
           {
@@ -887,18 +462,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 3,
-            "recency": [
-              4,
-              1,
-              2,
-              5
-            ],
-            "framesAfter": [
-              1,
-              2,
-              5,
-              4
-            ],
+            "recency": [4, 1, 2, 5],
+            "framesAfter": [1, 2, 5, 4],
             "faultCountSoFar": 5
           },
           {
@@ -906,18 +471,8 @@
             "page": 1,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              4,
-              2,
-              5,
-              1
-            ],
-            "framesAfter": [
-              1,
-              2,
-              5,
-              4
-            ],
+            "recency": [4, 2, 5, 1],
+            "framesAfter": [1, 2, 5, 4],
             "faultCountSoFar": 5
           },
           {
@@ -925,18 +480,8 @@
             "page": 2,
             "result": "hit",
             "evictedPage": null,
-            "recency": [
-              4,
-              5,
-              1,
-              2
-            ],
-            "framesAfter": [
-              1,
-              2,
-              5,
-              4
-            ],
+            "recency": [4, 5, 1, 2],
+            "framesAfter": [1, 2, 5, 4],
             "faultCountSoFar": 5
           },
           {
@@ -944,18 +489,8 @@
             "page": 3,
             "result": "fault",
             "evictedPage": 4,
-            "recency": [
-              5,
-              1,
-              2,
-              3
-            ],
-            "framesAfter": [
-              1,
-              2,
-              5,
-              3
-            ],
+            "recency": [5, 1, 2, 3],
+            "framesAfter": [1, 2, 5, 3],
             "faultCountSoFar": 6
           },
           {
@@ -963,18 +498,8 @@
             "page": 4,
             "result": "fault",
             "evictedPage": 5,
-            "recency": [
-              1,
-              2,
-              3,
-              4
-            ],
-            "framesAfter": [
-              1,
-              2,
-              4,
-              3
-            ],
+            "recency": [1, 2, 3, 4],
+            "framesAfter": [1, 2, 4, 3],
             "faultCountSoFar": 7
           },
           {
@@ -982,18 +507,8 @@
             "page": 5,
             "result": "fault",
             "evictedPage": 1,
-            "recency": [
-              2,
-              3,
-              4,
-              5
-            ],
-            "framesAfter": [
-              5,
-              2,
-              4,
-              3
-            ],
+            "recency": [2, 3, 4, 5],
+            "framesAfter": [5, 2, 4, 3],
             "faultCountSoFar": 8
           }
         ],

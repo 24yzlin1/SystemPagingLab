@@ -2,8 +2,12 @@
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let */
   import * as Card from "$lib/components/ui/card/index.js";
   import { Badge } from "$lib/components/ui/badge/index.js";
-  import { ALGORITHM_LABELS, type PagingAlgorithm, type PagingRun } from "$lib/paging/types.js";
-  import { findReversals } from "$lib/paging/belady.js";
+  import {
+    ALGORITHM_LABELS,
+    type PagingAlgorithm,
+    type PagingRun,
+  } from "@/common/types.js";
+  import { findReversals } from "@/common/belady.js";
 
   /**
    * 缺页次数对比图：每行一个页框数，行内三条对应 FIFO / LRU / Clock。
@@ -32,8 +36,13 @@
     return keys;
   });
 
-  function faultsFor(algorithm: PagingAlgorithm, frames: number): number | null {
-    const run = runs.find((r) => r.algorithm === algorithm && r.frames === frames);
+  function faultsFor(
+    algorithm: PagingAlgorithm,
+    frames: number,
+  ): number | null {
+    const run = runs.find(
+      (r) => r.algorithm === algorithm && r.frames === frames,
+    );
     return run ? run.stats.faults : null;
   }
 
@@ -54,7 +63,9 @@
   </Card.Header>
   <Card.Content>
     {#if runs.length === 0}
-      <div class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+      <div
+        class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground"
+      >
         暂无对比数据：请先在控制条选择序列并运行
       </div>
     {:else}
@@ -67,8 +78,12 @@
               {#each algorithms as algorithm (algorithm)}
                 {@const faults = faultsFor(algorithm, frames)}
                 {@const isReversed = reversedKeys.has(`${algorithm}:${frames}`)}
-                <div class="grid grid-cols-[3.5rem_1fr_6rem] items-center gap-2">
-                  <span class="text-xs text-muted-foreground">{ALGORITHM_LABELS[algorithm]}</span>
+                <div
+                  class="grid grid-cols-[3.5rem_1fr_6rem] items-center gap-2"
+                >
+                  <span class="text-xs text-muted-foreground">
+                    {ALGORITHM_LABELS[algorithm]}
+                  </span>
                   <div class="h-5 rounded-sm bg-muted">
                     {#if faults !== null}
                       <div
@@ -83,10 +98,15 @@
                   </div>
                   <div class="flex items-center justify-end gap-1.5">
                     <span class="text-xs font-mono tabular-nums">
-                      {faults === null ? '—' : `${faults} 次`}
+                      {faults === null ? "—" : `${faults} 次`}
                     </span>
                     {#if isReversed && faults !== null}
-                      <Badge variant="destructive" class="px-1.5 py-0 text-[11px]">反转</Badge>
+                      <Badge
+                        variant="destructive"
+                        class="px-1.5 py-0 text-[11px]"
+                      >
+                        反转
+                      </Badge>
                     {/if}
                   </div>
                 </div>
@@ -96,7 +116,8 @@
         {/each}
       </div>
       <p class="mt-3 text-xs text-muted-foreground">
-        反转判定：同一算法中，页框数增加但缺页次数上升。仅对本次序列与页框 2–5 成立，不代表算法普遍优劣。
+        反转判定：同一算法中，页框数增加但缺页次数上升。仅对本次序列与页框 2–5
+        成立，不代表算法普遍优劣。
       </p>
     {/if}
   </Card.Content>

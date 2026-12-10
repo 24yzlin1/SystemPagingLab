@@ -1,9 +1,9 @@
 <script lang="ts">
   import * as Tabs from "$lib/components/ui/tabs";
 
-  import CompareTab from "./pages/CompareTab.svelte";
-  import EvidenceTab from "./pages/EvidenceTab.svelte";
-  import LabTab from "./pages/LabTab.svelte";
+  import CompareTab from "./pages/compare/CompareTab.svelte";
+  import EvidenceTab from "./pages/evidence/EvidenceTab.svelte";
+  import LabTab from "./pages/lab/LabTab.svelte";
 
   const tabOptions = [
     { value: "lab", label: "实验" },
@@ -28,7 +28,7 @@
     "backdrop-blur-xs",
   ]}
 >
-  <p class={["text-xl", "font-black"]}>页面置换实验</p>
+  <p class={["truncate", "text-sm", "font-semibold"]}>页面置换实验</p>
 </header>
 
 <main class={["max-w-211", "mx-auto"]}>

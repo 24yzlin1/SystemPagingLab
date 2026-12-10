@@ -128,9 +128,15 @@ console.log(`序列: ${SEQUENCE.join(",")}`);
 console.log(`3 帧: ${run3.stats.faults} 次缺页（期望 ${EXPECTED[3]}）`);
 console.log(`4 帧: ${run4.stats.faults} 次缺页（期望 ${EXPECTED[4]}）`);
 console.log(`反转确认: ${payload.reversal.confirmed ? "PASS" : "FAIL"}`);
-console.log(`首次结果差异: 第 ${firstDifferenceVisit} 次访问（3 帧缺页、4 帧命中，方向正常）`);
-console.log(`首次反向差异: 第 ${firstReversedDifferenceVisit} 次访问（3 帧命中、4 帧缺页，累计 4 帧仍领先）`);
-console.log(`累计缺页反超: 第 ${cumulativeCrossoverVisit} 次访问（4 帧累计首次超过 3 帧）`);
+console.log(
+  `首次结果差异: 第 ${firstDifferenceVisit} 次访问（3 帧缺页、4 帧命中，方向正常）`,
+);
+console.log(
+  `首次反向差异: 第 ${firstReversedDifferenceVisit} 次访问（3 帧命中、4 帧缺页，累计 4 帧仍领先）`,
+);
+console.log(
+  `累计缺页反超: 第 ${cumulativeCrossoverVisit} 次访问（4 帧累计首次超过 3 帧）`,
+);
 console.log(`原始 JSON 已写入: ${OUT}`);
 
 if (run3.stats.faults !== EXPECTED[3] || run4.stats.faults !== EXPECTED[4]) {

@@ -5,12 +5,12 @@
   import {
     buildObservations,
     GENERAL_OBSERVATIONS,
-  } from "$lib/paging/observations.js";
+  } from "@/common/observations.js";
   import {
     ALGORITHM_LABELS,
     type PagingAlgorithm,
     type Step,
-  } from "$lib/paging/types.js";
+  } from "@/common/types.js";
 
   /**
    * A6 观察要点栏（成员一）

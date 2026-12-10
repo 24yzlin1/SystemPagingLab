@@ -102,23 +102,29 @@ export function computeStats(steps) {
 export function simulateFIFO(sequence, frames) {
   const framePages = Array(frames).fill(null);
   const queue = [];
-  return runTrace(sequence, frames, "fifo", (page) => {
-    const resident = framePages.indexOf(page);
-    if (resident >= 0) {
-      return { result: "hit", evictedPage: null };
-    }
-    const free = framePages.indexOf(null);
-    if (free >= 0) {
-      framePages[free] = page;
+  return runTrace(
+    sequence,
+    frames,
+    "fifo",
+    (page) => {
+      const resident = framePages.indexOf(page);
+      if (resident >= 0) {
+        return { result: "hit", evictedPage: null };
+      }
+      const free = framePages.indexOf(null);
+      if (free >= 0) {
+        framePages[free] = page;
+        queue.push(page);
+        return { result: "fault", evictedPage: null };
+      }
+      const victimPage = queue.shift();
+      const victimFrame = framePages.indexOf(victimPage);
+      framePages[victimFrame] = page;
       queue.push(page);
-      return { result: "fault", evictedPage: null };
-    }
-    const victimPage = queue.shift();
-    const victimFrame = framePages.indexOf(victimPage);
-    framePages[victimFrame] = page;
-    queue.push(page);
-    return { result: "fault", evictedPage: victimPage };
-  }, () => ({ queue: [...queue], framesAfter: [...framePages] }));
+      return { result: "fault", evictedPage: victimPage };
+    },
+    () => ({ queue: [...queue], framesAfter: [...framePages] }),
+  );
 }
 
 /**
@@ -131,26 +137,32 @@ export function simulateLRU(sequence, frames) {
   const framePages = Array(frames).fill(null);
   /** @type {number[]} 最久 → 最近 */
   const recency = [];
-  return runTrace(sequence, frames, "lru", (page) => {
-    const resident = framePages.indexOf(page);
-    if (resident >= 0) {
-      const at = recency.indexOf(page);
-      recency.splice(at, 1);
+  return runTrace(
+    sequence,
+    frames,
+    "lru",
+    (page) => {
+      const resident = framePages.indexOf(page);
+      if (resident >= 0) {
+        const at = recency.indexOf(page);
+        recency.splice(at, 1);
+        recency.push(page);
+        return { result: "hit", evictedPage: null };
+      }
+      const free = framePages.indexOf(null);
+      if (free >= 0) {
+        framePages[free] = page;
+        recency.push(page);
+        return { result: "fault", evictedPage: null };
+      }
+      const victimPage = recency.shift();
+      const victimFrame = framePages.indexOf(victimPage);
+      framePages[victimFrame] = page;
       recency.push(page);
-      return { result: "hit", evictedPage: null };
-    }
-    const free = framePages.indexOf(null);
-    if (free >= 0) {
-      framePages[free] = page;
-      recency.push(page);
-      return { result: "fault", evictedPage: null };
-    }
-    const victimPage = recency.shift();
-    const victimFrame = framePages.indexOf(victimPage);
-    framePages[victimFrame] = page;
-    recency.push(page);
-    return { result: "fault", evictedPage: victimPage };
-  }, () => ({ recency: [...recency], framesAfter: [...framePages] }));
+      return { result: "fault", evictedPage: victimPage };
+    },
+    () => ({ recency: [...recency], framesAfter: [...framePages] }),
+  );
 }
 
 /**
@@ -180,7 +192,13 @@ function runTrace(sequence, frames, algorithm, access, snapshot) {
       faultCountSoFar: faultCount,
     });
   }
-  return { algorithm, frames, sequence: [...sequence], steps, stats: computeStats(steps) };
+  return {
+    algorithm,
+    frames,
+    sequence: [...sequence],
+    steps,
+    stats: computeStats(steps),
+  };
 }
 
 /** 按算法名推演。 @param {Algorithm} algorithm */
@@ -213,7 +231,9 @@ function printSummary() {
       ]);
     }
   }
-  const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
+  const widths = header.map((h, i) =>
+    Math.max(h.length, ...rows.map((r) => r[i].length)),
+  );
   const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join("  ");
   console.log(line(header));
   console.log(widths.map((w) => "-".repeat(w)).join("  "));
@@ -260,7 +280,11 @@ function main(argv) {
     for (const algorithm of algorithms) {
       traces[algorithm] = {};
       for (const frames of framesList) {
-        traces[algorithm][String(frames)] = simulate(algorithm, sequence, frames);
+        traces[algorithm][String(frames)] = simulate(
+          algorithm,
+          sequence,
+          frames,
+        );
       }
     }
     const payload = { sequence, frames: framesList, algorithms, traces };
@@ -279,12 +303,15 @@ function main(argv) {
 
 // 仅在直接执行本文件时运行 CLI（被 verify_hand_table.js import 时不运行）。
 const invokedDirectly =
-  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
 if (invokedDirectly) {
   try {
     main(process.argv.slice(2));
   } catch (error) {
-    console.error(`[reference_trace] ${error instanceof Error ? error.message : String(error)}`);
+    console.error(
+      `[reference_trace] ${error instanceof Error ? error.message : String(error)}`,
+    );
     process.exitCode = 1;
   }
 }

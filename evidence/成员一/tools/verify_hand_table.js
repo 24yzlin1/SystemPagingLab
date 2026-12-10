@@ -24,7 +24,9 @@ import { simulate } from "./reference_trace.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const defaultPath = resolve(here, "../data/hand_traces.json");
-const handPath = process.argv[2] ? resolve(process.cwd(), process.argv[2]) : defaultPath;
+const handPath = process.argv[2]
+  ? resolve(process.cwd(), process.argv[2])
+  : defaultPath;
 
 const hand = JSON.parse(readFileSync(handPath, "utf8"));
 const sequence = hand.meta.sequence;
@@ -75,11 +77,19 @@ for (const [algorithm, byFrames] of Object.entries(hand.traces)) {
 
     // 1) 指标逐项
     for (const key of STAT_KEYS) {
-      expectDeepEqual(recorded.stats[key], reference.stats[key], `${label} · 指标 ${key}`);
+      expectDeepEqual(
+        recorded.stats[key],
+        reference.stats[key],
+        `${label} · 指标 ${key}`,
+      );
     }
 
     // 2) 步数
-    expectDeepEqual(recorded.steps.length, reference.steps.length, `${label} · 步数`);
+    expectDeepEqual(
+      recorded.steps.length,
+      reference.steps.length,
+      `${label} · 步数`,
+    );
 
     // 3) 逐格
     const checksBefore = checks;
@@ -89,24 +99,51 @@ for (const [algorithm, byFrames] of Object.entries(hand.traces)) {
       const b = reference.steps[i];
       const previous = i === 0 ? null : recorded.steps[i - 1];
       const stepLabel = `${label} · 第 ${i + 1} 次访问（页 ${b.page}）`;
-      for (const key of ["visit", "page", "result", "evictedPage", "framesAfter", "faultCountSoFar"]) {
+      for (const key of [
+        "visit",
+        "page",
+        "result",
+        "evictedPage",
+        "framesAfter",
+        "faultCountSoFar",
+      ]) {
         expectDeepEqual(a[key], b[key], `${stepLabel} · ${key}`);
       }
       for (const extraKey of ["queue", "recency"]) {
         if (a[extraKey] !== undefined || b[extraKey] !== undefined) {
-          expectDeepEqual(a[extraKey], b[extraKey], `${stepLabel} · ${extraKey}`);
+          expectDeepEqual(
+            a[extraKey],
+            b[extraKey],
+            `${stepLabel} · ${extraKey}`,
+          );
         }
       }
       checkInvariants(a, previous, sequence, frames, stepLabel);
     }
 
     // 4) 统计与逐步记录的一致性（防止手推表内部自相矛盾）
-    const faultSteps = recorded.steps.filter((s) => s.result === "fault").length;
+    const faultSteps = recorded.steps.filter(
+      (s) => s.result === "fault",
+    ).length;
     const hitSteps = recorded.steps.filter((s) => s.result === "hit").length;
-    const evictionSteps = recorded.steps.filter((s) => s.evictedPage !== null).length;
-    expectDeepEqual(faultSteps, recorded.stats.faults, `${label} · 缺页次数与逐步记录一致`);
-    expectDeepEqual(hitSteps, recorded.stats.hits, `${label} · 命中次数与逐步记录一致`);
-    expectDeepEqual(evictionSteps, recorded.stats.evictions, `${label} · 淘汰次数与逐步记录一致`);
+    const evictionSteps = recorded.steps.filter(
+      (s) => s.evictedPage !== null,
+    ).length;
+    expectDeepEqual(
+      faultSteps,
+      recorded.stats.faults,
+      `${label} · 缺页次数与逐步记录一致`,
+    );
+    expectDeepEqual(
+      hitSteps,
+      recorded.stats.hits,
+      `${label} · 命中次数与逐步记录一致`,
+    );
+    expectDeepEqual(
+      evictionSteps,
+      recorded.stats.evictions,
+      `${label} · 淘汰次数与逐步记录一致`,
+    );
 
     console.log(
       `${label}：按声明规则复算 ${reference.stats.faults} 次缺页 / ${reference.stats.evictions} 次淘汰 · 本表核对 ${checks - checksBefore} 项`,
@@ -124,8 +161,14 @@ function checkInvariants(step, previous, seq, frames, label) {
   } else {
     expect(step.framesAfter.includes(step.page), `${label} · 缺页页必须已装入`);
     if (step.evictedPage !== null) {
-      expect(step.evictedPage !== step.page, `${label} · 淘汰页不能是当前访问页`);
-      expect(!step.framesAfter.includes(step.evictedPage), `${label} · 淘汰页必须离开页框`);
+      expect(
+        step.evictedPage !== step.page,
+        `${label} · 淘汰页不能是当前访问页`,
+      );
+      expect(
+        !step.framesAfter.includes(step.evictedPage),
+        `${label} · 淘汰页必须离开页框`,
+      );
     }
     if (previous !== null) {
       expect(
@@ -142,10 +185,14 @@ function checkInvariants(step, previous, seq, frames, label) {
     `${label} · 页框内容必须是页号或 null`,
   );
   const resident = step.framesAfter.filter((p) => p !== null);
-  expect(new Set(resident).size === resident.length, `${label} · 页框内页号不得重复`);
+  expect(
+    new Set(resident).size === resident.length,
+    `${label} · 页框内页号不得重复`,
+  );
 
   const expectedFaults =
-    (previous === null ? 0 : previous.faultCountSoFar) + (step.result === "fault" ? 1 : 0);
+    (previous === null ? 0 : previous.faultCountSoFar) +
+    (step.result === "fault" ? 1 : 0);
   expect(
     step.faultCountSoFar === expectedFaults,
     `${label} · 累计缺页次数应为 ${expectedFaults}，记录为 ${step.faultCountSoFar}`,

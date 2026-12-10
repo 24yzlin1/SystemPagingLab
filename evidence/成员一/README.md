@@ -9,17 +9,17 @@
 
 ## 1. 证据清单
 
-| # | 证据 | 文件 | 说明 |
-|---|---|---|---|
-| 1 | 实验模型与指标口径（五个指标 + 模型假设） | `01_模型与指标口径.md` | 页面 A2 指标卡与报告「原理与模型」的同一口径；含 Step/Stats 接口约定 |
-| 2 | Clock 规则声明 | `02_Clock规则声明.md` | 任务书第 1 页要求 1、第 7 页第 4 条；成员三实现与成员四复算的唯一口径（只声明规则，不含 Clock 轨迹） |
-| 3 | 12 步短例人工推演表 | `03_12步手推表.md` | FIFO 3/4 帧、LRU 3/4 帧完整 12 步；Belady 与 LRU 变化解释 |
-| 4 | 手推记录（机器可读） | `data/hand_traces.json` | 四条轨迹逐步记录（含页框、FIFO 队列/LRU 最近顺序、累计缺页、统计） |
-| 5 | 规则参考推演工具（FIFO/LRU） | `tools/reference_trace.js` | 按声明规则复算手推表所用规则；支持 JSON 输出，供成员四复核参考 |
-| 6 | 手推表逐格核对工具 | `tools/verify_hand_table.js` | 复算 hand_traces 并逐格比对，输出 PASS/FAIL |
-| 7 | 页面实现（A1/A2/A6 观察要点） | `src/lib/components/lab/*`、`src/lib/paging/*`、`src/pages/LabTab.svelte` | 见第 3 节 |
-| 8 | 页面截图（A1/A2/A6 观察要点渲染） | `data/labtab-preview.png` | 仅成员一负责区块；其余区块未接入 |
-| 9 | 个人分析 | `../../individual/成员一_模型指标与人工推演.md` | 按「初始判断 → 亲手推演 → 核验修正与边界」三段写 |
+| #   | 证据                                      | 文件                                                                      | 说明                                                                                                 |
+| --- | ----------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1   | 实验模型与指标口径（五个指标 + 模型假设） | `01_模型与指标口径.md`                                                    | 页面 A2 指标卡与报告「原理与模型」的同一口径；含 Step/Stats 接口约定                                 |
+| 2   | Clock 规则声明                            | `02_Clock规则声明.md`                                                     | 任务书第 1 页要求 1、第 7 页第 4 条；成员三实现与成员四复算的唯一口径（只声明规则，不含 Clock 轨迹） |
+| 3   | 12 步短例人工推演表                       | `03_12步手推表.md`                                                        | FIFO 3/4 帧、LRU 3/4 帧完整 12 步；Belady 与 LRU 变化解释                                            |
+| 4   | 手推记录（机器可读）                      | `data/hand_traces.json`                                                   | 四条轨迹逐步记录（含页框、FIFO 队列/LRU 最近顺序、累计缺页、统计）                                   |
+| 5   | 规则参考推演工具（FIFO/LRU）              | `tools/reference_trace.js`                                                | 按声明规则复算手推表所用规则；支持 JSON 输出，供成员四复核参考                                       |
+| 6   | 手推表逐格核对工具                        | `tools/verify_hand_table.js`                                              | 复算 hand_traces 并逐格比对，输出 PASS/FAIL                                                          |
+| 7   | 页面实现（A1/A2/A6 观察要点）             | `src/lib/components/lab/*`、`src/lib/paging/*`、`src/pages/LabTab.svelte` | 见第 3 节                                                                                            |
+| 8   | 页面截图（A1/A2/A6 观察要点渲染）         | `data/labtab-preview.png`                                                 | 仅成员一负责区块；其余区块未接入                                                                     |
+| 9   | 个人分析                                  | `../../individual/成员一_模型指标与人工推演.md`                           | 按「初始判断 → 亲手推演 → 核验修正与边界」三段写                                                     |
 
 ## 2. 复现与核对命令
 
@@ -38,41 +38,45 @@ node evidence/成员一/tools/verify_hand_table.js
 **已核对的期望数字**（12 步例）：
 
 | 算法 | 3 帧缺页 / 淘汰 / 缺页率 | 4 帧缺页 / 淘汰 / 缺页率 |
-|---|---|---|
-| FIFO | 9 / 6 / 75.00% | 10 / 6 / 83.33% |
-| LRU | 10 / 7 / 83.33% | 8 / 4 / 66.67% |
+| ---- | ------------------------ | ------------------------ |
+| FIFO | 9 / 6 / 75.00%           | 10 / 6 / 83.33%          |
+| LRU  | 10 / 7 / 83.33%          | 8 / 4 / 66.67%           |
 
 ## 3. 页面实现与组件位置
 
-| 区块 | 组件 | 口径来源 |
-|---|---|---|
-| A1 步骤胶囊（①选案例 ②设参数 ③看轨迹） | `src/lib/components/lab/StepCapsules.svelte` | 页面规范 3 · 成员一 |
-| A2 假设投票「多给一页框，缺页一定更少吗？」 | `src/lib/components/lab/HypothesisVote.svelte` | 页面规范 2.5；结果在首次运行后显示 |
-| A2 指标口径卡（五指标 + 模型假设 + 标记对应） | `src/lib/components/lab/MetricGlossary.svelte` | `src/lib/paging/metrics.ts` |
-| A6 观察要点栏（按访问序号生成观察点） | `src/lib/components/lab/ObservationPoints.svelte` | `src/lib/paging/observations.ts` |
-| 数据契约 / 指标计算 | `src/lib/paging/types.ts`、`src/lib/paging/metrics.ts` | `01_模型与指标口径.md` 第 5 节 |
-| Clock 规则结构化声明 | `src/lib/paging/clock-rules.ts` | `02_Clock规则声明.md` |
+| 区块                                          | 组件                                                   | 口径来源                           |
+| --------------------------------------------- | ------------------------------------------------------ | ---------------------------------- |
+| A1 步骤胶囊（①选案例 ②设参数 ③看轨迹）        | `src/lib/components/lab/StepCapsules.svelte`           | 页面规范 3 · 成员一                |
+| A2 假设投票「多给一页框，缺页一定更少吗？」   | `src/lib/components/lab/HypothesisVote.svelte`         | 页面规范 2.5；结果在首次运行后显示 |
+| A2 指标口径卡（五指标 + 模型假设 + 标记对应） | `src/lib/components/lab/MetricGlossary.svelte`         | `src/lib/paging/metrics.ts`        |
+| A6 观察要点栏（按访问序号生成观察点）         | `src/lib/components/lab/ObservationPoints.svelte`      | `src/lib/paging/observations.ts`   |
+| 数据契约 / 指标计算                           | `src/lib/paging/types.ts`、`src/lib/paging/metrics.ts` | `01_模型与指标口径.md` 第 5 节     |
+| Clock 规则结构化声明                          | `src/lib/paging/clock-rules.ts`                        | `02_Clock规则声明.md`              |
 
 > `src/pages/LabTab.svelte` 只挂载成员一的 A1/A2/A6 观察要点；**没有**为其他成员写占位或实现。A3 控制条、A4 轨迹区、A5 算法切换、A6 另外两栏由对应负责人在合并时接入。
 
 ## 4. 交接事项
 
 ### 给成员二 / 成员三
+
 - `Step` / `Stats` 字段按 `01_模型与指标口径.md` 第 5 节实现；统计只遍历 `Step[]`，不要另写第二套统计。
 - Clock 实现逐条对照 `02_Clock规则声明.md` R1–R7 与第 6 节核对清单；有差异先改声明再改代码。
 - 正式程序跑出的 12 步例原始 JSON 请交给成员四做交叉复核，并抄送成员一更新核对状态。
 
 ### 给成员四
+
 - 交叉复核方法：用正式程序导出原始 JSON，逐格对照 `03_12步手推表.md`；第一步先核对**第 8 次访问**（F=3 命中、F=4 缺页）这个 Belady 差异点。
 - 全量复算表请覆盖：三算法 × 页框 2–5 × 三类序列，并保留原始输出位置。
 - 若发现手推表与程序不一致：先判断是程序 bug 还是规则声明歧义，记录「第一次出现差异的访问序号」。
 
 ### 给成员五
+
 - 报告「原理与模型」段可直接引用 `01_模型与指标口径.md` 的五指标定义与模型假设；
 - 「结论与边界」采纳 `03_12步手推表.md` 第 11 节「不能推出的结论」；
 - 大模型交互记录中，模型给出的推演过程按 `01_模型与指标口径.md` 第 6 节口径逐步核对。
 
 ### 给成员六
+
 - A1 步骤胶囊只做定位、不可点击；A2 投票结果在首次运行后显示；A6 观察要点编号对应轨迹访问序号；
 - 组级 README 与页脚不在成员一范围内；`02_Clock规则声明.md` 第 8 节已提供可直接粘贴的 README 段落，合并时取用；
 - Clock 现场手推（如 3→4 页框首次绕回）按 `02_Clock规则声明.md` 的规则由成员六自行推演。

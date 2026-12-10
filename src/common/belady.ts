@@ -36,7 +36,11 @@ export function findReversals(runs: PagingRun[]): BeladyReversal[] {
       if (a.result !== b.result && firstDifferenceVisit === null) {
         firstDifferenceVisit = a.visit;
       }
-      if (a.result === "hit" && b.result === "fault" && firstReversedDifferenceVisit === null) {
+      if (
+        a.result === "hit" &&
+        b.result === "fault" &&
+        firstReversedDifferenceVisit === null
+      ) {
         firstReversedDifferenceVisit = a.visit;
       }
     }
@@ -54,7 +58,10 @@ export function findReversals(runs: PagingRun[]): BeladyReversal[] {
 }
 
 /** 返回两次运行首次出现差异的访问序号。 */
-export function firstDifferenceVisit(a: PagingRun, b: PagingRun): number | null {
+export function firstDifferenceVisit(
+  a: PagingRun,
+  b: PagingRun,
+): number | null {
   const limit = Math.min(a.steps.length, b.steps.length);
   for (let i = 0; i < limit; i += 1) {
     if (

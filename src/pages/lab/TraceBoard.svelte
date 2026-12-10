@@ -2,7 +2,11 @@
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let */
   import * as Card from "$lib/components/ui/card/index.js";
   import { Badge } from "$lib/components/ui/badge/index.js";
-  import { ALGORITHM_LABELS, type PagingAlgorithm, type Step } from "$lib/paging/types.js";
+  import {
+    ALGORITHM_LABELS,
+    type PagingAlgorithm,
+    type Step,
+  } from "@/common/types.js";
 
   /**
    * 轨迹表：一行一次访问，列出访问后的页框快照、命中/缺页与被淘汰页。
@@ -22,7 +26,9 @@
 
   let { algorithm, steps, currentVisit = 0, title }: Props = $props();
 
-  const frameCount = $derived(steps.length > 0 ? steps[0].framesAfter.length : 0);
+  const frameCount = $derived(
+    steps.length > 0 ? steps[0].framesAfter.length : 0,
+  );
   const isClock = $derived(algorithm === "clock");
   const algorithmLabel = $derived(ALGORITHM_LABELS[algorithm]);
 </script>
@@ -30,7 +36,9 @@
 <Card.Root class="overflow-hidden">
   <Card.Header class="flex flex-row items-center justify-between gap-2 py-3">
     <div>
-      <Card.Title class="text-base">{title ?? `${algorithmLabel} 轨迹`}</Card.Title>
+      <Card.Title class="text-base">
+        {title ?? `${algorithmLabel} 轨迹`}
+      </Card.Title>
       <Card.Description class="text-xs">
         一行 = 一次访问；蓝框命中、红框缺页、删除线为被淘汰页
       </Card.Description>
@@ -42,13 +50,17 @@
 
   <Card.Content class="px-3 pb-3">
     {#if steps.length === 0}
-      <div class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+      <div
+        class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground"
+      >
         暂无轨迹：请在控制条输入访问序列并点击运行
       </div>
     {:else}
-      <div class="max-h-[560px] overflow-y-auto rounded-lg border border-border">
+      <div class="max-h-140 overflow-y-auto rounded-lg border border-border">
         <table class="w-full border-collapse text-sm tabular-nums">
-          <thead class="sticky top-0 z-10 bg-muted/90 text-xs text-muted-foreground">
+          <thead
+            class="sticky top-0 z-10 bg-muted/90 text-xs text-muted-foreground"
+          >
             <tr>
               <th class="w-12 px-2 py-2 text-center font-medium">序号</th>
               <th class="w-12 px-2 py-2 text-center font-medium">页号</th>
@@ -68,31 +80,39 @@
                 class="border-t border-border/70 transition-colors {highlighted
                   ? 'bg-primary/10'
                   : 'hover:bg-muted/40'}"
-                aria-current={highlighted ? 'step' : undefined}
+                aria-current={highlighted ? "step" : undefined}
               >
-                <td class="px-2 py-2 text-center font-mono text-xs">{step.visit}</td>
-                <td class="px-2 py-2 text-center font-mono font-medium">{step.page}</td>
+                <td class="px-2 py-2 text-center font-mono text-xs">
+                  {step.visit}
+                </td>
+                <td class="px-2 py-2 text-center font-mono font-medium">
+                  {step.page}
+                </td>
                 <td class="px-2 py-2">
                   <div class="flex flex-wrap gap-1.5">
                     {#each step.framesAfter as page, frameIndex (frameIndex)}
-                      {@const justLoaded = page !== null && step.result === 'fault' && page === step.page}
-                      {@const evictedHere = page !== null && page === step.evictedPage}
+                      {@const justLoaded =
+                        page !== null &&
+                        step.result === "fault" &&
+                        page === step.page}
+                      {@const evictedHere =
+                        page !== null && page === step.evictedPage}
                       <span
                         class="inline-flex h-8 min-w-8 items-center justify-center rounded border px-1 font-mono text-xs
                           {page === null
-                            ? 'border-dashed border-border text-muted-foreground'
-                            : justLoaded
-                              ? 'border-destructive bg-destructive/10 font-semibold text-destructive'
-                              : 'border-primary/70 bg-primary/5 text-foreground'}"
+                          ? 'border-dashed border-border text-muted-foreground'
+                          : justLoaded
+                            ? 'border-destructive bg-destructive/10 font-semibold text-destructive'
+                            : 'border-primary/70 bg-primary/5 text-foreground'}"
                         title={evictedHere ? `本次淘汰页 ${page}` : undefined}
                       >
-                        {page === null ? '·' : page}
+                        {page === null ? "·" : page}
                       </span>
                     {/each}
                   </div>
                 </td>
                 <td class="px-2 py-2 text-center">
-                  {#if step.result === 'hit'}
+                  {#if step.result === "hit"}
                     <Badge variant="secondary" class="text-xs">命中</Badge>
                   {:else}
                     <Badge variant="destructive" class="text-xs">缺页</Badge>
@@ -102,14 +122,18 @@
                   {#if step.evictedPage === null}
                     <span class="text-xs text-muted-foreground">—</span>
                   {:else}
-                    <Badge variant="outline" class="text-xs">淘汰 {step.evictedPage}</Badge>
+                    <Badge variant="outline" class="text-xs">
+                      淘汰 {step.evictedPage}
+                    </Badge>
                   {/if}
                 </td>
                 {#if isClock}
                   <td class="px-2 py-2 text-center font-mono text-xs">
-                    {(step.refBits ?? []).join(' ')}
+                    {(step.refBits ?? []).join(" ")}
                   </td>
-                  <td class="px-2 py-2 text-center font-mono text-xs">{step.pointer ?? '—'}</td>
+                  <td class="px-2 py-2 text-center font-mono text-xs">
+                    {step.pointer ?? "—"}
+                  </td>
                 {/if}
               </tr>
             {/each}
@@ -117,7 +141,7 @@
         </table>
       </div>
       <p class="mt-2 text-xs text-muted-foreground">
-        当前第 {currentVisit || '—'} 次仅作定位高亮；切换算法只换本卡轨迹，不重算输入。
+        当前第 {currentVisit || "—"} 次仅作定位高亮；切换算法只换本卡轨迹，不重算输入。
         {#if frameCount > 0}共 {frameCount} 个页框。{/if}
       </p>
     {/if}

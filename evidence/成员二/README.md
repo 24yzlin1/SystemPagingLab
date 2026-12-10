@@ -1,21 +1,20 @@
 # 成员二 · 证据索引与交接说明
 
 > 责任人：成员二（FIFO + Belady + 轨迹渲染 + 公共入口）
-> 本目录只保留成员二的交付。LRU/Clock 正式分支由成员三提交；控制条由成员四提交；报告与导出由成员五提交；页面骨架与部署由成员六提交。
 
 ---
 
 ## 1. 证据清单
 
-| #   | 证据                         | 文件                                                 | 说明                                                                            |
-| --- | -------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 1   | FIFO 3/4 帧 Belady 双帧对照原始输出 | `data/belady_fifo_runs.json`                       | 本组程序实跑，含每次访问的完整 Step[]、统计、反转检测，schema 为 `os-paging-lab/member2-belady/v1`     |
+| #   | 证据                         | 文件                                                 | 说明                                                                                       |
+| --- | -------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1   | FIFO 3/4 帧 Belady 双帧对照原始输出 | `data/belady_fifo_runs.json`                       | 本组程序实跑，含每次访问的完整 Step[]、统计、反转检测，schema 为 `os-paging-lab/member2-belady/v1`                |
 | 2   | 自测脚本（可复算）                  | `../tools/verify-belady.mjs`                       | `node evidence/成员二/tools/verify-belady.mjs` 可重新生成上面 JSON，规则与 `src/lib/paging/fifo.ts` 一致 |
-| 3   | FIFO 正式实现                  | `../../src/lib/paging/fifo.ts`                     | 产出 Step[]，只做置换与记录，不算统计                                                        |
-| 4   | 公共入口                       | `../../src/lib/paging/simulate.ts`                 | 校验 → 分派 → 调成员一 computeStats → 组装 PagingRun；三算法共用同一输入（M7）                      |
-| 5   | A4 轨迹组件                    | `../../src/lib/components/lab/TraceBoard.svelte`   | Step[] → 页框格子；当前行只定位高亮，不承载结论                                                  |
-| 6   | B1 对比图组件                   | `../../src/lib/components/lab/CompareChart.svelte` | 页框 2–5 × 三算法 12 条横条，反转项加文字标记                                                  |
-| 7   | 个人分析                       | `../../individual/何思媚（成员二）个人分析_FIFO与Belady.pdf`    | 按"我最初怎么判断 → 亲手推了哪次 → 核验后修正了什么"写                                               |
+| 3   | FIFO 正式实现                  | `../../src/lib/paging/fifo.ts`                     | 产出 Step[]，只做置换与记录，不算统计                                                                   |
+| 4   | 公共入口                       | `../../src/lib/paging/simulate.ts`                 | 校验 → 分派 → 调成员一 computeStats → 组装 PagingRun；三算法共用同一输入（M7）                                 |
+| 5   | A4 轨迹组件                    | `../../src/lib/components/lab/TraceBoard.svelte`   | Step[] → 页框格子；当前行只定位高亮，不承载结论                                                             |
+| 6   | B1 对比图组件                   | `../../src/lib/components/lab/CompareChart.svelte` | 页框 2–5 × 三算法 12 条横条，反转项加文字标记                                                             |
+| 7   | 个人分析                       | `../../individual/何思媚（成员二）个人分析_FIFO与Belady.md`     | 按"我最初怎么判断 → 亲手推了哪次 → 核验后修正了什么"写                                                          |
 
 ---
 

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { fly } from "svelte/transition";
-
   import { Badge } from "$lib/components/ui/badge";
   import * as Table from "$lib/components/ui/table";
 
@@ -37,148 +35,179 @@
   }
 </script>
 
-<div class={["flex", "flex-1", "min-h-0", "flex-col", "px-6"]}>
-  <div class="shrink-0 py-8">
-    <div class="flex flex-col gap-1 pb-2">
-      <p class="truncate text-sm font-semibold">状态</p>
-      <p class="truncate text-sm tabular-nums text-muted-foreground">
-        第 {currentStepIndex + 1} / {steps.length} 次
-      </p>
-    </div>
-    {#if currentStep}
-      {#key currentStepIndex}
-        <div in:fly={{ y: 6, duration: 180 }}>
-          <div class="flex h-24 flex-wrap items-center justify-center gap-2">
-            {#each currentStep.framesAfter as page, frameIndex (frameIndex)}
-              <FrameCell
-                {page}
-                state={cellState(page, currentStep.result, currentStep.page)}
-                refBit={isClock
-                  ? (currentStep.refBits?.[frameIndex] ?? 0)
-                  : undefined}
-                pointer={isClock && currentStep.pointer === frameIndex}
-              />
-            {/each}
-          </div>
-          <div class="mt-3 text-sm">
-            <span class="font-medium">访问页 {currentStep.page}：</span>
-            {#if currentStep.result === "hit"}
-              <span class="font-medium text-hit">命中页 {currentStep.page}</span>
-            {:else}
-              <span class="text-destructive">
-                装入页 {currentStep.page}
-                {#if currentStep.evictedPage !== null}
-                  · 淘汰页 {currentStep.evictedPage}
-                {/if}
-              </span>
-            {/if}
-          </div>
-        </div>
-      {/key}
-    {:else}
-      <div
-        class="flex min-h-20 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground"
-      >
-        暂无轨迹
-      </div>
-    {/if}
+<div
+  class={["flex", "flex-1", "min-h-0", "flex-col", "shrink-0", "px-6", "py-8"]}
+>
+  <div class={["flex", "flex-col", "gap-1", "pb-2"]}>
+    <p class={["truncate", "text-sm", "font-semibold"]}>状态</p>
+    <p class={["truncate", "text-sm", "tabular-nums", "text-muted-foreground"]}>
+      第 {currentStepIndex + 1} / {steps.length} 次
+    </p>
   </div>
 
-  <div class="flex min-h-0 flex-1 flex-col py-8">
-    <div class="flex items-center gap-4 pb-2">
-      <p class="truncate text-sm font-semibold">历史记录</p>
-    </div>
-    <div class="min-h-0 flex-1 overflow-y-auto">
-      {#if steps.length > 0}
-        <Table.Root>
-          <Table.Header
-            class="sticky top-0 z-10 bg-muted text-xs text-muted-foreground"
-          >
-            <Table.Row class="hover:bg-muted">
-              <Table.Head class="h-8 w-12 px-2 py-1 text-center font-medium">
-                序号
-              </Table.Head>
-              <Table.Head class="h-8 w-12 px-2 py-1 text-center font-medium">
-                页号
-              </Table.Head>
-              <Table.Head class="h-8 px-2 py-1 text-left font-medium">
-                访问后页框
-              </Table.Head>
-              <Table.Head class="h-8 w-20 px-2 py-1 text-center font-medium">
-                结果
-              </Table.Head>
-              <Table.Head class="h-8 w-20 px-2 py-1 text-center font-medium">
-                淘汰
-              </Table.Head>
-              {#if isClock}
-                <Table.Head class="h-8 w-24 px-2 py-1 text-center font-medium">
-                  引用位
-                </Table.Head>
-                <Table.Head class="h-8 w-12 px-2 py-1 text-center font-medium">
-                  指针
-                </Table.Head>
-              {/if}
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            {#each steps as step (step.visit)}
-              {@const highlighted = step.visit === currentStepIndex + 1}
-              <Table.Row
-                class="border-t border-border/70 {highlighted
-                  ? 'bg-primary/10'
-                  : ''}"
-              >
-                <Table.Cell class="px-2 py-1 text-center font-mono text-xs">
-                  {step.visit}
-                </Table.Cell>
-                <Table.Cell
-                  class="px-2 py-1 text-center font-mono font-medium"
-                >
-                  {step.page}
-                </Table.Cell>
-                <Table.Cell class="px-2 py-1">
-                  <div class="flex flex-wrap gap-1">
-                    {#each step.framesAfter as page, frameIndex (frameIndex)}
-                      <FrameCell
-                        {page}
-                        state={cellState(page, step.result, step.page)}
-                        size="sm"
-                      />
-                    {/each}
-                  </div>
-                </Table.Cell>
-                <Table.Cell class="px-2 py-1 text-center">
-                  {#if step.result === "hit"}
-                    <Badge
-                      variant="outline"
-                      class="border-hit text-xs text-hit">命中</Badge
-                    >
-                  {:else}
-                    <Badge variant="destructive" class="text-xs">缺页</Badge>
-                  {/if}
-                </Table.Cell>
-                <Table.Cell class="px-2 py-1 text-center text-xs">
-                  {step.evictedPage ?? "—"}
-                </Table.Cell>
-                {#if isClock}
-                  <Table.Cell class="px-2 py-1 text-center font-mono text-xs">
-                    {(step.refBits ?? []).join(" ")}
-                  </Table.Cell>
-                  <Table.Cell class="px-2 py-1 text-center font-mono text-xs">
-                    {step.pointer ?? "—"}
-                  </Table.Cell>
-                {/if}
-              </Table.Row>
-            {/each}
-          </Table.Body>
-        </Table.Root>
-      {:else}
-        <div
-          class="flex min-h-28 items-center justify-center text-sm text-muted-foreground"
-        >
-          暂无轨迹
-        </div>
-      {/if}
-    </div>
+  <div
+    class={[
+      "flex",
+      "h-24",
+      "flex-wrap",
+      "items-center",
+      "justify-center",
+      "gap-2",
+    ]}
+  >
+    {#each currentStep.framesAfter as page, frameIndex (frameIndex)}
+      <FrameCell
+        {page}
+        state={cellState(page, currentStep.result, currentStep.page)}
+        refBit={isClock ? (currentStep.refBits?.[frameIndex] ?? 0) : undefined}
+        pointer={isClock && currentStep.pointer === frameIndex}
+      />
+    {/each}
   </div>
+
+  <div class={["mt-3", "text-sm"]}>
+    <span class={["font-medium"]}>访问页 {currentStep.page}：</span>
+    {#if currentStep.result === "hit"}
+      <span class={["font-medium", "text-hit"]}>命中页 {currentStep.page}</span>
+    {:else}
+      <span class={["text-destructive"]}>
+        装入页 {currentStep.page}
+        {#if currentStep.evictedPage !== null}
+          · 淘汰页 {currentStep.evictedPage}
+        {/if}
+      </span>
+    {/if}
+  </div>
+</div>
+
+<div class={["px-6", "pt-8", "pb-2"]}>
+  <p class={["truncate", "text-sm", "font-semibold"]}>历史记录</p>
+</div>
+
+<div class={["overflow-x-scroll", "pb-8"]}>
+  <Table.Root class={["mx-6"]}>
+    <Table.Header
+      class={[
+        "sticky",
+        "top-0",
+        "z-10",
+        "bg-muted",
+        "text-xs",
+        "text-muted-foreground",
+      ]}
+    >
+      <Table.Row class={["hover:bg-muted"]}>
+        <Table.Head
+          class={["h-8", "w-12", "px-2", "py-1", "text-center", "font-medium"]}
+        >
+          序号
+        </Table.Head>
+        <Table.Head
+          class={["h-8", "w-12", "px-2", "py-1", "text-center", "font-medium"]}
+        >
+          页号
+        </Table.Head>
+        <Table.Head class={["h-8", "px-2", "py-1", "text-left", "font-medium"]}>
+          访问后页框
+        </Table.Head>
+        <Table.Head
+          class={["h-8", "w-20", "px-2", "py-1", "text-center", "font-medium"]}
+        >
+          结果
+        </Table.Head>
+        <Table.Head
+          class={["h-8", "w-20", "px-2", "py-1", "text-center", "font-medium"]}
+        >
+          淘汰
+        </Table.Head>
+        {#if isClock}
+          <Table.Head
+            class={[
+              "h-8",
+              "w-24",
+              "px-2",
+              "py-1",
+              "text-center",
+              "font-medium",
+            ]}
+          >
+            引用位
+          </Table.Head>
+          <Table.Head
+            class={[
+              "h-8",
+              "w-12",
+              "px-2",
+              "py-1",
+              "text-center",
+              "font-medium",
+            ]}
+          >
+            指针
+          </Table.Head>
+        {/if}
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      {#each steps as step (step.visit)}
+        {@const highlighted = step.visit === currentStepIndex + 1}
+        <Table.Row
+          class={[
+            "border-t",
+            "border-border/70",
+            highlighted ? "bg-primary/10" : "",
+          ]}
+        >
+          <Table.Cell
+            class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+          >
+            {step.visit}
+          </Table.Cell>
+          <Table.Cell
+            class={["px-2", "py-1", "text-center", "font-mono", "font-medium"]}
+          >
+            {step.page}
+          </Table.Cell>
+          <Table.Cell class={["px-2", "py-1"]}>
+            <div class={["flex", "flex-nowrap", "gap-1"]}>
+              {#each step.framesAfter as page, frameIndex (frameIndex)}
+                <FrameCell
+                  {page}
+                  state={cellState(page, step.result, step.page)}
+                  size="sm"
+                />
+              {/each}
+            </div>
+          </Table.Cell>
+          <Table.Cell class={["px-2", "py-1", "text-center"]}>
+            {#if step.result === "hit"}
+              <Badge
+                variant="outline"
+                class={["border-hit", "text-xs", "text-hit"]}
+              >
+                命中
+              </Badge>
+            {:else}
+              <Badge variant="destructive" class={["text-xs"]}>缺页</Badge>
+            {/if}
+          </Table.Cell>
+          <Table.Cell class={["px-2", "py-1", "text-center", "text-xs"]}>
+            {step.evictedPage ?? "—"}
+          </Table.Cell>
+          {#if isClock}
+            <Table.Cell
+              class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+            >
+              {(step.refBits ?? []).join(" ")}
+            </Table.Cell>
+            <Table.Cell
+              class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+            >
+              {step.pointer ?? "—"}
+            </Table.Cell>
+          {/if}
+        </Table.Row>
+      {/each}
+    </Table.Body>
+  </Table.Root>
 </div>

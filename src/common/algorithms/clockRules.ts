@@ -1,31 +1,35 @@
 /**
- * 页面置换实验 · Clock 规则声明（成员一：规则唯一口径）
+ * Page replacement lab - Clock rule declaration (Member 1: single source of
+ * truth).
  * ---------------------------------------------------------------------------
- * 任务书要求写清 Clock 的初始指针、装入/命中引用位更新、指针移动规则；
- * 本文件把声明结构化为可渲染数据，供页面 A5、README、报告与成员三实现共用。
- * 口径依据：evidence/成员一/02_Clock规则声明.md。
- * 修改本文件 = 修改本组 Clock 口径：必须同步通知成员三（实现）与成员四（复算）。
+ * The assignment requires explicit Clock rules for the initial pointer,
+ * reference-bit updates on load/hit, and pointer movement. This file turns the
+ * declaration into renderable data shared by page A5, the README, the report, and
+ * Member 3's implementation.
+ * Source: the group's Clock rule declaration in the evidence folder.
+ * Changing this file changes the group's Clock definition: notify Member 3
+ * (implementation) and Member 4 (recalculation).
  */
 
 import type { PagingAlgorithm } from "../types/paging.js";
 
-/** 声明的状态常量：成员三实现时必须使用这些值。 */
+/** State constants the implementation must use. */
 export const CLOCK_STATE = {
-  /** 页框编号从 0 开始。 */
+  /** Frame indices start at 0. */
   firstFrameIndex: 0,
-  /** 初始指针位置：0 号页框。 */
+  /** Initial pointer position: frame 0. */
   initialPointer: 0,
-  /** 初始引用位：全 0。 */
+  /** Initial reference bit: all zeros. */
   initialRefBit: 0,
-  /** 装入页框时引用位：1（页面刚被访问过）。 */
+  /** Reference bit when a page is loaded: 1 (just accessed). */
   loadedRefBit: 1,
-  /** 命中时引用位：1（已为 1 则不变）。 */
+  /** Reference bit on a hit: 1 (unchanged if already 1). */
   hitRefBit: 1,
-  /** 命中时指针是否移动：不移动。 */
+  /** Whether a hit moves the pointer: no. */
   movePointerOnHit: false,
-  /** 空页框分配：编号最小的空页框。 */
+  /** Empty-frame allocation: the lowest-index empty frame. */
   allocate: "lowest-index-empty-frame",
-  /** 置换后指针：被淘汰页框的下一个页框。 */
+  /** Pointer after replacement: the frame after the evicted one. */
   pointerAfterReplacement: "next-frame",
 } as const;
 
@@ -35,7 +39,7 @@ export interface ClockRule {
   statement: string;
 }
 
-/** R1–R7：规则声明正文（页面 A5 与 README 引用）。 */
+/** R1-R7: rule statements referenced by page A5 and the README. */
 export const CLOCK_RULES: ClockRule[] = [
   {
     id: "R1",
@@ -81,7 +85,7 @@ export const CLOCK_RULES: ClockRule[] = [
   },
 ];
 
-/** 伪代码（页面 A5 / PPT 展示用）。 */
+/** Pseudocode for page A5 / slides. */
 export const CLOCK_PSEUDO_CODE = `frames = [null]*F; refBits = [0]*F; P = 0
 for page in sequence:
     if page in frames:            # 命中
@@ -106,8 +110,9 @@ for page in sequence:
         P = (P + 1) % F`;
 
 /**
- * 常见口径差异：为什么必须声明。
- * 同一名字的 Clock 在不同写法下数字会不同，报告必须写明「按本组声明口径」。
+ * Common definition differences: why the rules must be declared.
+ * The same Clock name produces different numbers under different conventions;
+ * the report must state which definition it uses.
  */
 export const CLOCK_RULE_DIFFERENCES: Array<{
   point: string;
@@ -165,7 +170,7 @@ export const CLOCK_RULE_DIFFERENCES: Array<{
   },
 ];
 
-/** 成员三实现后的核对清单。 */
+/** Checklist for Member 3 after implementation. */
 export const CLOCK_IMPLEMENTATION_CHECKLIST: string[] = [
   "初始指针为 0 号页框，初始引用位全 0，页面显示与声明一致",
   "装入空页框时引用位置 1、指针不动",
@@ -178,11 +183,11 @@ export const CLOCK_IMPLEMENTATION_CHECKLIST: string[] = [
   "实现代码与本声明 R1–R7 逐条对应，差异记录写进报告",
 ];
 
-/** Clock 规则声明的一句话摘要（README / 页脚引用）。 */
+/** One-line Clock summary for the README / footer. */
 export const CLOCK_RULE_SUMMARY =
   "页框初始为空、引用位全 0、指针 P=0；装入与命中均置引用位 1；缺页满框时从 P 循环扫描，1→清 0、0→淘汰并置 1；指针只在扫描中移动，置换后停在淘汰页框的下一位；全 1 时先全部清 0 再扫描淘汰。";
 
-/** 算法是否使用引用位/指针（页面 A5 差异标注使用）。 */
+/** Whether the algorithm uses reference bits and a pointer (page A5 annotations). */
 export function usesClockState(
   algorithm: PagingAlgorithm,
 ): algorithm is "clock" {

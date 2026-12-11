@@ -1,53 +1,59 @@
 /**
- * Clock 分支：第二次机会算法。
- * 严格对照 evidence/成员一/02_Clock规则声明.md 与 clock-rules.ts 实现。
+ * Clock branch: the second-chance algorithm.
+ * Implemented strictly against the group's Clock rule declaration in
+ * clockRules.ts.
  */
 
 import type { Step, StepResult } from "../types/paging.js";
 
 /**
- * Clock 逐步轨迹。
- * @param sequence 访问序列（非负整数）
- * @param frames 页框数（2–5）
+ * Build the step-by-step Clock trace.
+ * @param sequence Access sequence of non-negative page numbers.
+ * @param frames Page-frame count in the range 2-5.
  */
 export function simulateClock(sequence: number[], frames: number): Step[] {
   const framesAfter: Array<number | null> = Array(frames).fill(null);
   const refBits: Array<0 | 1> = Array(frames).fill(0);
-  let pointer = 0; // 初始指针 P = 0
+  let pointer = 0; // Initial pointer P = 0.
   const steps: Step[] = [];
 
-  for (let i = 0; i < sequence.length; i += 1) {
-    const page = sequence[i];
+  for (
+    let accessPosition = 0;
+    accessPosition < sequence.length;
+    accessPosition += 1
+  ) {
+    const page = sequence[accessPosition];
     let result: StepResult;
     let evictedPage: number | null = null;
 
     const residentFrame = framesAfter.indexOf(page);
 
     if (residentFrame >= 0) {
-      // R2 命中：引用位置 1，指针不动
+      // R2 hit: set the reference bit to 1; the pointer does not move.
       result = "hit";
       refBits[residentFrame] = 1;
     } else {
-      // 缺页
+      // Fault.
       result = "fault";
       const emptyFrame = framesAfter.indexOf(null);
 
       if (emptyFrame >= 0) {
-        // R3 缺页有空框：装入最小空框，引用位置 1，指针不动
+        // R3 fault with an empty frame: load into the lowest-index frame and set
+        // the reference bit to 1; the pointer does not move.
         framesAfter[emptyFrame] = page;
         refBits[emptyFrame] = 1;
       } else {
-        // R4/R5 缺页无空框：循环扫描
+        // R4/R5 fault with every frame full: scan from the pointer.
         for (let scan = 0; scan < 2 * frames; scan += 1) {
           if (refBits[pointer] === 0) {
-            // 找到 0：淘汰、装入、置 1、指针后移
+            // Bit 0: evict, load, set the bit to 1, and advance the pointer.
             evictedPage = framesAfter[pointer];
             framesAfter[pointer] = page;
             refBits[pointer] = 1;
             pointer = (pointer + 1) % frames;
             break;
           } else {
-            // 找到 1：清 0，指针后移
+            // Bit 1: clear it and advance the pointer.
             refBits[pointer] = 0;
             pointer = (pointer + 1) % frames;
           }
@@ -56,7 +62,7 @@ export function simulateClock(sequence: number[], frames: number): Step[] {
     }
 
     steps.push({
-      visit: i + 1,
+      visit: accessPosition + 1,
       page,
       result,
       evictedPage,

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { cn } from "$lib/utils";
-
   interface Props {
     page: number | null;
     state?: "normal" | "hit" | "loaded";
@@ -19,28 +17,34 @@
 </script>
 
 <div
-  class={cn(
-    "flex flex-col items-center justify-center rounded-full border font-mono tabular-nums",
+  class={[
+    "flex",
+    "flex-col",
+    "items-center",
+    "justify-center",
+    "rounded-full",
+    "border",
+    "font-mono",
+    "tabular-nums",
     size === "sm" ? "size-7 text-xs" : "size-14 text-sm",
-    page === null && "border-dashed border-border text-muted-foreground",
-    page !== null &&
-      state === "hit" &&
-      "border-hit bg-hit/15 font-semibold text-hit",
-    page !== null &&
-      state === "hit" &&
-      size !== "sm" &&
-      "ring-1 ring-hit/40",
-    page !== null &&
-      state === "loaded" &&
-      "border-destructive bg-destructive/10 font-semibold text-destructive",
-    page !== null &&
-      state === "normal" &&
-      "border-primary/60 bg-primary/5 text-foreground",
-  )}
+    page === null ? "border-dashed border-border text-muted-foreground" : "",
+    page !== null && state === "hit"
+      ? "border-hit bg-hit/15 font-semibold text-hit"
+      : "",
+    page !== null && state === "hit" && size !== "sm"
+      ? "ring-1 ring-hit/40"
+      : "",
+    page !== null && state === "loaded"
+      ? "border-destructive bg-destructive/10 font-semibold text-destructive"
+      : "",
+    page !== null && state === "normal"
+      ? "border-primary/60 bg-primary/5 text-foreground"
+      : "",
+  ]}
 >
   <span>{page ?? "·"}</span>
   {#if refBit !== undefined}
-    <span class="text-[11px] text-muted-foreground">
+    <span class={["text-[11px]", "text-muted-foreground"]}>
       {refBit}{pointer ? " ←" : ""}
     </span>
   {/if}

@@ -5,6 +5,6 @@
   };
 </script>
 
-<button type="button" class="counter" onclick={increment}>
-  Count is {count}
+<button type="button" class={["counter"]} onclick={increment}>
+  计数 {count}
 </button>

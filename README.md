@@ -1,142 +1,170 @@
-# INTERFERENCE
+# 页面置换实验 (SystemPagingLab)
 
-一个交互式双缝干涉实验模拟器，使用 Svelte 5 + TypeScript + Tailwind CSS 构建。
+在浏览器里逐步推演 **FIFO / LRU / Clock** 三种页面置换算法：选一组访问序列，设定页框数，逐次查看命中、缺页与淘汰，再把三种算法放到同一张对照图里比较缺页次数。
 
-## 特性
+![介绍、实验、对照三个 Tab 的界面](./splash.png)
 
-- **实时物理模拟** - 基于双缝干涉公式 (Δy = λL/d) 动态计算并渲染条纹
+左：介绍 Tab；中：实验 Tab (FIFO)；右：对照 Tab 的缺页次数对比图。
 
-- **直观控制** - 通过滑块调整三个核心参数：
-  - 波长 (380-750 nm)
+> 单页应用，无后端；所有计算、轨迹与统计都在浏览器本地完成，不联网、不上传访问序列。
 
-  - 双缝间距 (0.1-1.0 mm)
+## 功能概览
 
-  - 屏幕距离 (0.5-2.0 m)
-
-- **即时反馈** - 条纹间距随参数变化实时更新
-
-- **响应式设计** - 适配桌面和移动设备
-
-## 截图
-
-![](./splash.png)
-
-## 技术栈
-
-- [Svelte 5](https://svelte.dev/) — 响应式前端框架
-
-- [TypeScript](https://www.typescriptlang.org/) — 类型安全
-
-- [Vite](https://vitejs.dev/) — 极速构建工具
-
-- [Tailwind CSS 4](https://tailwindcss.com/) — 原子化 CSS 框架
-
-- [shadcn-svelte](https://shadcn-svelte.com/) — 高质量 UI 组件库
-
-- [bits-ui](https://bits-ui.com/) — 无样式 UI 原语
-
-- [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — 等宽字体
+- **三种算法**：FIFO (先进先出)、LRU (最近最少使用)、Clock (时钟置换 / 第二次机会)。
+- **逐步轨迹**：播放、暂停、上一步、下一步、重置；当前页框状态与完整历史记录表同步高亮。
+- **Clock 状态**：每个页框额外显示引用位与指针位置，规则与 `clockRules.ts` 的 R1–R7 一致。
+- **对照图**：同一序列下页框 2–5 × 三算法的缺页次数横条图，自动标出 Belady 反转。
+- **统一指标**：命中、缺页、淘汰、缺页次数、缺页率；统计只从同一份 `Step[]` 遍历得出。
+- **输入设置**：页框数 2–5、自定义访问序列 (非负整数)；实验与对照共用同一份输入。
+- **本地导出**：导出当前输入参数与当前步索引 JSON，便于复现与留证。
+- **响应式单页**：移动端优先，内容宽度 844px，支持深浅色。
 
 ## 快速开始
 
 ### 前置要求
 
-- Node.js ≥ 20.19.0
+- Node.js ≥ 20.19.0 (推荐 22.12+)
+- npm (仓库自带 `package-lock.json`)
 
-- npm / pnpm / yarn
-
-### 安装
+### 安装与开发
 
 ```bash
-git clone https://github.com/your-username/interference.git
-cd interference
 npm install
-```
-
-### 开发
-
-```bash
 npm run dev
 ```
 
-访问 http://localhost:5173 查看应用。
+打开 http://localhost:5173。
 
-### 构建
+### 其他命令
 
-```bash
-npm run build
-```
+| 命令              | 作用                           |
+| ----------------- | ------------------------------ |
+| `npm run build`   | 生产构建                       |
+| `npm run preview` | 预览生产构建                   |
+| `npm run check`   | svelte-check + TypeScript 检查 |
+| `npm run lint`    | ESLint                         |
+| `npm run format`  | Prettier 格式化                |
 
-### 预览生产构建
+## 页面结构
 
-```bash
-npm run preview
-```
+| Tab  | 内容                                                                |
+| ---- | ------------------------------------------------------------------- |
+| 介绍 | 三步开始实验、实验原理与五个指标、三种算法、观察要点                |
+| 实验 | FIFO / LRU / Clock 三个算法页签；状态区、历史记录、播放条与设置抽屉 |
+| 对照 | 页框 2–5 × 三算法的缺页次数对比图，反转项带文字标记                 |
+| 证据 | 结论入口 (占位)；完整证据与复现脚本见 `evidence/`                   |
 
-### 类型检查
+使用流程：
 
-```bash
-npm run check
-```
+1. 在实验 Tab 点左下角齿轮打开设置抽屉，输入访问序列、调整页框数。
+2. 在 FIFO / LRU / Clock 之间切换，用底部播放条播放或单步。
+3. 观察当前页框、命中 / 缺页 / 淘汰标记与历史记录表。
+4. 切到对照 Tab，比较同一输入下三种算法的缺页次数；红色「反转」表示增加页框反而缺页更多。
+5. 需要留证时，在实验 Tab 底部导出 JSON。
+
+## 算法与指标
+
+### 三种算法
+
+| 算法  | 淘汰规则                                                          | 关键性质                                 |
+| ----- | ----------------------------------------------------------------- | ---------------------------------------- |
+| FIFO  | 淘汰最早装入页框的页，命中不改变装入顺序                          | 实现简单；页框增加时可能出现 Belady 异常 |
+| LRU   | 淘汰最久没有被访问的页，命中时把该页移到最近使用端                | 具有栈性质，页框增加时缺页次数不会上升   |
+| Clock | 页框围成环，指针扫描；引用位为 0 的页被淘汰，为 1 的页清 0 后跳过 | 用引用位近似 LRU；规则依赖明确声明       |
+
+### 五个指标
+
+| 指标     | 定义                                                     |
+| -------- | -------------------------------------------------------- |
+| 命中     | 访问页已在页框中，页框内容不变，无需装入新页             |
+| 缺页     | 访问页不在任何页框中，必须装入；有空页框时只装入、不淘汰 |
+| 淘汰     | 缺页且页框已满时，按当前算法移出一个驻留页               |
+| 缺页次数 | 整条序列中发生缺页的次数 = 装入空页框次数 + 淘汰次数     |
+| 缺页率   | 缺页次数 ÷ 访问次数 × 100%                               |
+
+统计关系：命中次数 + 缺页次数 = 访问次数；淘汰次数 ≤ 缺页次数；所有数字都从同一份 `Step[]` 遍历得出，避免「轨迹一套、统计另一套」。
+
+### 默认示例
+
+默认序列 `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` (12 次访问，3 帧)。在 3 → 4 帧时：
+
+- FIFO：缺页 9 → 10，出现 Belady 反转 (多给页框反而缺页更多)。
+- LRU：缺页 10 → 8，符合栈性质 (页框增加，缺页不增加)。
+
+反转只在本次序列与页框 2–5 范围内成立，不代表算法普遍优劣。
+
+## 实验边界与模型假设
+
+- 单进程、单道程序；页框只被当前进程使用。
+- 页框初始为空；序列开头的缺页属于冷启动，不作为算法优劣依据。
+- 页号为非负整数，允许重复；0 是合法页号。
+- 设计范围：页框数 2–5，序列不超过 30 次访问；人工推演短例不超过 12 次。
+- 只统计命中、缺页、淘汰次数与缺页率，不建模磁盘 I/O、写回与置换开销。
+- 全部计算在浏览器本地完成，不联网、不上传访问序列与结果。
 
 ## 项目结构
 
-```
-interference/
-├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+```text
+SystemPagingLab/
 ├── src/
-│   ├── lib/
-│   │   ├── components/ui/   # shadcn-svelte UI 组件
-│   │   │   ├── card/        # 卡片组件
-│   │   │   ├── item/        # 列表项组件
-│   │   │   ├── separator/   # 分隔线组件
-│   │   │   └── slider/      # 滑块组件
-│   │   └── utils.ts         # 工具函数 (cn 等)
-│   ├── App.svelte           # 主应用组件
-│   ├── app.css              # 全局样式 (Tailwind + shadcn)
-│   └── main.ts              # 应用入口
-├── index.html               # HTML 模板
-├── vite.config.ts           # Vite 配置
-├── tsconfig.json            # TypeScript 配置
-├── components.json          # shadcn-svelte 配置
-└── package.json             # 项目依赖
+│   ├── App.svelte                  # 单页壳：顶栏 + 四个 Tab
+│   ├── app.css                     # Tailwind + shadcn 主题变量
+│   ├── main.ts
+│   ├── pages/
+│   │   ├── introduce/              # 介绍 Tab
+│   │   │   ├── IntroduceTab.svelte
+│   │   │   ├── ExperimentSteps.svelte
+│   │   │   ├── MetricGlossary.svelte
+│   │   │   ├── AlgorithmOverview.svelte
+│   │   │   └── ObservationPoints.svelte
+│   │   ├── lab/                    # 实验 Tab
+│   │   │   ├── LabTab.svelte
+│   │   │   ├── PagingPanel.svelte
+│   │   │   ├── FrameCell.svelte
+│   │   │   ├── FifoPanel.svelte
+│   │   │   ├── LruPanel.svelte
+│   │   │   └── ClockPanel.svelte
+│   │   ├── compare/                # 对照 Tab
+│   │   │   ├── CompareTab.svelte
+│   │   │   └── CompareChart.svelte
+│   │   └── evidence/
+│   │       └── EvidenceTab.svelte
+│   ├── common/
+│   │   ├── algorithms/             # fifo / lru / clock / clockRules / simulate / belady
+│   │   ├── metrics/                # 指标定义与观察要点
+│   │   ├── stores/paging.svelte.ts # 共享输入与播放状态
+│   │   ├── types/paging.ts         # Step / PagingRun / 指标契约
+│   │   ├── utils/                  # JSON 下载、LRU/Clock 核对脚本
+│   │   ├── PlaybackBar.svelte
+│   │   └── SettingsDrawer.svelte
+│   └── lib/components/ui/          # shadcn-svelte 组件
+├── docs/                           # 页面分工与设计规范
+├── evidence/                       # 手推表、规则声明、复算工具与原始数据
+├── individual/                     # 个人分析
+├── splash.png
+├── package.json
+└── vite.config.ts
 ```
 
-## 物理原理
+## 技术栈
 
-双缝干涉条纹间距由以下公式计算：
+- **Svelte 5**(runes)+ **TypeScript**
+- **Vite 8**
+- **Tailwind CSS 4** + **shadcn-svelte**(luma / neutral)+ **bits-ui**
+- **remixicon-svelte** 图标
+- **vaul-svelte** 设置抽屉、**svelte-sonner** 提示、**mode-watcher** 深浅色
+- 对比图用原生 `div` + CSS Grid，历史记录用 HTML Table，不引图表库
 
-```
-Δy = (λ × L) / d
-```
+## 当前状态
 
-其中：
+| Tab / 模块 | 状态                                                           |
+| ---------- | -------------------------------------------------------------- |
+| 介绍       | 完成：三步、实验原理与指标、三种算法、观察要点                 |
+| 实验       | 完成：三算法逐步轨迹、历史记录、播放 / 单步 / 重置、设置抽屉   |
+| 对照       | 完成：页框 2–5 × 三算法缺页对比与 Belady 反转标记              |
+| 证据       | 结论入口占位；证据索引与导出页面待接入，原始证据见 `evidence/` |
 
-- **Δy** — 相邻亮条纹间距 (mm)
-
-- **λ** — 光波波长 (nm)
-
-- **L** — 屏幕到双缝的距离 (m)
-
-- **d** — 双缝间距 (mm)
-
-模拟器实时计算该值，并在屏幕上渲染对应的干涉条纹图案。
-
-## 使用说明
-
-1. 打开应用后，中央区域显示干涉条纹图案
-
-2. 使用下方的滑块调整三个物理参数
-
-3. 条纹间距会实时变化，当前数值显示在卡片顶部
-
-4. 中心虚线代表中央亮纹位置
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
+实现说明：单页、四个 Tab、无路由，刷新后回到「介绍」；实验与对照共用 `src/common/stores/paging.svelte.ts` 中的同一份序列与页框数。
 
 ## 许可证
 
@@ -144,6 +172,7 @@ interference/
 
 ## 致谢
 
-- 图标来自 [RemixIcon](https://remixicon.com/)
-
-- UI 组件基于 [shadcn-svelte](https://shadcn-svelte.com/)
+- [Svelte](https://svelte.dev/) / [Vite](https://vitejs.dev/) / [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn-svelte](https://shadcn-svelte.com/) / [bits-ui](https://bits-ui.com/)
+- [RemixIcon](https://remixicon.com/)
+- [vaul-svelte](https://github.com/quadratichq/vaul-svelte) / [mode-watcher](https://github.com/svecosystem/mode-watcher) / [svelte-sonner](https://github.com/ieedan/svelte-sonner)

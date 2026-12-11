@@ -12,9 +12,4 @@
   } = $props();
 </script>
 
-<PagingPanel
-  algorithm="lru"
-  {pageFrameCount}
-  {sequence}
-  {currentStepIndex}
-/>
+<PagingPanel algorithm="lru" {pageFrameCount} {sequence} {currentStepIndex} />

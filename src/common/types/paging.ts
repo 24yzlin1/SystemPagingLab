@@ -1,98 +1,102 @@
 /**
- * 页面置换实验 · 数据契约（成员一：模型与指标）
+ * Page replacement lab - data contracts (Member 1: model and metrics).
  * ---------------------------------------------------------------------------
- * 三算法统一实现 `simulate(序列, 页框数, 算法) → Step[]`，UI 只按 Step 渲染；
- * 统计只由 `metrics.computeStats` 遍历 Step 得出，避免「轨迹一套、统计另一套」。
- * 口径依据：evidence/成员一/01_模型与指标口径.md 第 5 节。
+ * All three algorithms expose `simulate(sequence, frames, algorithm) -> Step[]`;
+ * the UI renders only from Step. Statistics are computed solely by
+ * `metrics.computeStats` walking the same Step[] so there is no separate trace
+ * and statistics path.
+ * Source: the group's model and metric definitions in the evidence folder,
+ * section 5.
  */
 
-/** 三种页面置换算法。 */
+/** The three page-replacement algorithms. */
 export type PagingAlgorithm = "fifo" | "lru" | "clock";
 
-/** 单次访问的结果：命中或未命中（缺页）。 */
+/** Result of one access: hit or miss (page fault). */
 export type StepResult = "hit" | "fault";
 
 /**
- * 单步轨迹。字段与 `Step` 数据契约严格一致：
- * 每次访问输出访问页、命中/缺页、淘汰页、访问后页框；Clock 另列引用位与指针。
+ * One step of the trace. Fields match the Step data contract exactly: every
+ * access reports the accessed page, hit/fault, evicted page, and the frame
+ * snapshot after the access; Clock also reports reference bits and the pointer.
  */
 export interface Step {
-  /** 1-based 访问序号，与轨迹列号一致。 */
+  /** 1-based visit number, identical to the trace column number. */
   visit: number;
-  /** 本次访问的页号（非负整数，允许重复）。 */
+  /** Accessed page number (non-negative integer, repeats allowed). */
   page: number;
-  /** 命中或缺页。 */
+  /** Hit or fault. */
   result: StepResult;
-  /** 淘汰页号；本步未发生淘汰时为 null。 */
+  /** Evicted page number; null when no eviction happened in this step. */
   evictedPage: number | null;
-  /** 访问后的页框快照，按页框编号 0..F-1，空页框为 null。 */
+  /** Frame snapshot after the access, indexed 0..F-1; empty frames are null. */
   framesAfter: Array<number | null>;
-  /** 仅 Clock：访问后各页框的引用位（0/1）。 */
+  /** Clock only: reference bit of each frame after the access (0/1). */
   refBits?: Array<0 | 1>;
-  /** 仅 Clock：访问后指针位置（下一个被检查的页框编号）。 */
+  /** Clock only: pointer position after the access (next frame to inspect). */
   pointer?: number;
 }
 
-/** 五个指标的汇总结果。 */
+/** Aggregated result for the five metrics. */
 export interface PagingStats {
-  /** 访问次数（= 序列长度）。 */
+  /** Access count (= sequence length). */
   accesses: number;
-  /** 命中次数。 */
+  /** Hit count. */
   hits: number;
-  /** 缺页次数。 */
+  /** Fault count. */
   faults: number;
-  /** 淘汰次数（≤ 缺页次数）。 */
+  /** Eviction count (<= fault count). */
   evictions: number;
-  /** 缺页率，0–1 小数；展示用 faultRatePercent。 */
+  /** Fault rate as a 0-1 fraction; use faultRatePercent for display. */
   faultRate: number;
-  /** 命中率，0–1 小数。 */
+  /** Hit rate as a 0-1 fraction. */
   hitRate: number;
-  /** 保留两位小数的百分数，如 "83.33%"。 */
+  /** Percentage with two decimal places, e.g. "83.33%". */
   faultRatePercent: string;
-  /** 保留两位小数的百分数，如 "16.67%"。 */
+  /** Percentage with two decimal places, e.g. "16.67%". */
   hitRatePercent: string;
 }
 
-/** 一次完整运行的结果（导出 JSON 与对照区的数据单位）。 */
+/** Result of one complete run (the unit for JSON export and the compare tab). */
 export interface PagingRun {
   algorithm: PagingAlgorithm;
-  /** 页框数 F（2–5）。 */
+  /** Frame count F (2-5). */
   frames: number;
-  /** 访问序列（页号数组）。 */
+  /** Access sequence (page numbers). */
   sequence: number[];
-  /** 逐步轨迹。 */
+  /** Step-by-step trace. */
   steps: Step[];
-  /** 汇总指标。 */
+  /** Aggregated metrics. */
   stats: PagingStats;
 }
 
-/** 算法展示名。 */
+/** Display names for the algorithms. */
 export const ALGORITHM_LABELS: Record<PagingAlgorithm, string> = {
   fifo: "FIFO",
   lru: "LRU",
   clock: "Clock",
 };
 
-/** 算法遍历顺序（对照区与 Tabs 固定顺序）。 */
+/** Fixed traversal order for the compare tab and tabs. */
 export const PAGING_ALGORITHMS: PagingAlgorithm[] = ["fifo", "lru", "clock"];
 
-/** 本题实验范围：页框 2–5，序列不超过 30 次访问。 */
+/** Experiment bounds: 2-5 frames, at most 30 accesses. */
 export const EXPERIMENT_LIMITS = {
   minFrames: 2,
   maxFrames: 5,
   maxSequenceLength: 30,
-  /** 人工推演短例不超过 12 次访问。 */
+  /** Hand-derived short examples have at most 12 accesses. */
   maxHandTraceLength: 12,
 } as const;
 
-/** 模型假设（页面 A2 指标口径卡的静态内容）。 */
+/** Model assumption displayed statically on page A2. */
 export interface ModelAssumption {
   id: string;
   title: string;
   detail: string;
 }
 
-/** 任务书背景下本组声明使用的模型假设，报告与页面共用。 */
+/** Model assumptions declared by the group for the assignment and report. */
 export const MODEL_ASSUMPTIONS: ModelAssumption[] = [
   {
     id: "single-process",

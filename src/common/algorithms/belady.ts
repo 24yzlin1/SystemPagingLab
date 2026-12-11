@@ -1,55 +1,63 @@
-/** Belady 反转检测：从同序列、不同页框数的运行结果中找出 faults(F+1) > faults(F) 的情况。 */
+/**
+ * Belady reversal detection: find faults(F + 1) > faults(F) across runs of the
+ * same sequence with different frame counts.
+ */
 
 import type { PagingRun } from "../types/paging.js";
 
 export interface BeladyReversal {
-  /** 较小页框数。 */
+  /** Smaller frame count. */
   fromFrames: number;
-  /** 较大页框数。 */
+  /** Larger frame count. */
   toFrames: number;
-  /** 较小页框数下的缺页次数。 */
+  /** Fault count with the smaller frame count. */
   fromFaults: number;
-  /** 较大页框数下的缺页次数。 */
+  /** Fault count with the larger frame count. */
   toFaults: number;
-  /** 首次结果差异序号（1-based），方向可能仍是正常的。 */
+  /** First differing visit (1-based); the direction may still be normal. */
   firstDifferenceVisit: number | null;
-  /** 首次小框命中、大框缺页的序号，即反转出现的时刻。 */
+  /** First visit where the smaller run hits and the larger run faults. */
   firstReversedDifferenceVisit: number | null;
 }
 
-/** 从按页框数升序排列的同一算法 runs 中找出全部反转。 */
+/** Find every reversal from runs of the same algorithm sorted by frame count. */
 export function findReversals(runs: PagingRun[]): BeladyReversal[] {
-  const sorted = [...runs].sort((a, b) => a.frames - b.frames);
+  const sorted = [...runs].sort(
+    (leftRun, rightRun) => leftRun.frames - rightRun.frames,
+  );
   const reversals: BeladyReversal[] = [];
 
-  for (let i = 0; i < sorted.length - 1; i += 1) {
-    const small = sorted[i];
-    const large = sorted[i + 1];
-    if (large.stats.faults <= small.stats.faults) continue;
+  for (let runPosition = 0; runPosition < sorted.length - 1; runPosition += 1) {
+    const smallerRun = sorted[runPosition];
+    const largerRun = sorted[runPosition + 1];
+    if (largerRun.stats.faults <= smallerRun.stats.faults) continue;
 
     let firstDifferenceVisit: number | null = null;
     let firstReversedDifferenceVisit: number | null = null;
-    const limit = Math.min(small.steps.length, large.steps.length);
-    for (let v = 0; v < limit; v += 1) {
-      const a = small.steps[v];
-      const b = large.steps[v];
-      if (a.result !== b.result && firstDifferenceVisit === null) {
-        firstDifferenceVisit = a.visit;
+    const limit = Math.min(smallerRun.steps.length, largerRun.steps.length);
+    for (let visitPosition = 0; visitPosition < limit; visitPosition += 1) {
+      const smallerStep = smallerRun.steps[visitPosition];
+      const largerStep = largerRun.steps[visitPosition];
+      if (
+        smallerStep.result !== largerStep.result &&
+        firstDifferenceVisit === null
+      ) {
+        firstDifferenceVisit = smallerStep.visit;
       }
       if (
-        a.result === "hit" &&
-        b.result === "fault" &&
+        smallerStep.result === "hit" &&
+        largerStep.result === "fault" &&
         firstReversedDifferenceVisit === null
       ) {
-        firstReversedDifferenceVisit = a.visit;
+        firstReversedDifferenceVisit = smallerStep.visit;
       }
     }
 
     reversals.push({
-      fromFrames: small.frames,
-      toFrames: large.frames,
-      fromFaults: small.stats.faults,
-      toFaults: large.stats.faults,
+      fromFrames: smallerRun.frames,
+      toFrames: largerRun.frames,
+      fromFaults: smallerRun.stats.faults,
+      toFaults: largerRun.stats.faults,
       firstDifferenceVisit,
       firstReversedDifferenceVisit,
     });
@@ -57,18 +65,20 @@ export function findReversals(runs: PagingRun[]): BeladyReversal[] {
   return reversals;
 }
 
-/** 返回两次运行首次出现差异的访问序号。 */
+/** Return the first differing visit between two runs. */
 export function firstDifferenceVisit(
-  a: PagingRun,
-  b: PagingRun,
+  firstRun: PagingRun,
+  secondRun: PagingRun,
 ): number | null {
-  const limit = Math.min(a.steps.length, b.steps.length);
-  for (let i = 0; i < limit; i += 1) {
+  const limit = Math.min(firstRun.steps.length, secondRun.steps.length);
+  for (let visitPosition = 0; visitPosition < limit; visitPosition += 1) {
     if (
-      a.steps[i].result !== b.steps[i].result ||
-      a.steps[i].evictedPage !== b.steps[i].evictedPage
+      firstRun.steps[visitPosition].result !==
+        secondRun.steps[visitPosition].result ||
+      firstRun.steps[visitPosition].evictedPage !==
+        secondRun.steps[visitPosition].evictedPage
     ) {
-      return a.steps[i].visit;
+      return firstRun.steps[visitPosition].visit;
     }
   }
   return null;

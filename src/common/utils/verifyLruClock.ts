@@ -10,12 +10,12 @@ console.log(simulateLRU(sequence, frames));
 console.log("=== Clock 运行结果 ===");
 console.log(simulateClock(sequence, frames));
 
-// 直接在终端输出缺页次数统计，方便核对
+// Print fault counts directly so they can be checked in the terminal.
 const lruFaults = simulateLRU(sequence, frames).filter(
-  (s) => s.result === "fault",
+  (step) => step.result === "fault",
 ).length;
 const clockFaults = simulateClock(sequence, frames).filter(
-  (s) => s.result === "fault",
+  (step) => step.result === "fault",
 ).length;
 
 console.log(`LRU 缺页次数: ${lruFaults}`);

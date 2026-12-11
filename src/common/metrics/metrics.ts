@@ -1,9 +1,11 @@
 /**
- * 页面置换实验 · 指标定义与统计（成员一：模型与指标）
+ * Page replacement lab - metric definitions and statistics (Member 1).
  * ---------------------------------------------------------------------------
- * 五个指标的唯一口径：命中、缺页、淘汰、缺页次数、缺页率。
- * 页面 A2 指标卡、导出 JSON、报告核对表都从这里取定义与计算结果。
- * 口径依据：evidence/成员一/01_模型与指标口径.md 第 2–5 节。
+ * Single source of truth for five metrics: hit, fault, eviction, fault count, and
+ * fault rate. The page A2 metric card, exported JSON, and the report check table
+ * all read definitions and results from this module.
+ * Source: the group's model and metric definitions in the evidence folder,
+ * sections 2-5.
  */
 
 import type {
@@ -14,28 +16,29 @@ import type {
 } from "../types/paging.js";
 import { ALGORITHM_LABELS } from "../types/paging.js";
 
-/** 指标的业务定义（静态内容，不随运行变化）。 */
+/** Business definition of a metric (static; does not change at runtime). */
 export interface MetricDefinition {
   id: "hit" | "fault" | "eviction" | "faultCount" | "faultRate";
-  /** 展示名。 */
+  /** Display name. */
   name: string;
-  /** 逐次标记 / 汇总指标。 */
+  /** Per-visit marker or aggregate metric. */
   kind: "逐次标记" | "汇总指标";
-  /** 一句话定义。 */
+  /** One-sentence definition. */
   summary: string;
-  /** 判定规则。 */
+  /** Decision rule. */
   rule: string;
-  /** 公式（若有）。 */
+  /** Formula when applicable. */
   formula?: string;
-  /** 对应轨迹标记的 Badge 语义。 */
+  /** Badge semantics for the matching trace marker. */
   badgeVariant?: "secondary" | "destructive" | "outline";
   badgeLabel?: string;
-  /** 在 Step / Stats 中对应的字段。 */
+  /** Field in Step / Stats that stores the value. */
   recordField: string;
 }
 
 /**
- * 五个指标的定义。页面 A2 逐条渲染；核对报告时与轨迹标记一一对应。
+ * The five metric definitions. Page A2 renders them; the check table maps each
+ * one to a trace marker.
  */
 export const METRIC_DEFINITIONS: MetricDefinition[] = [
   {
@@ -89,7 +92,7 @@ export const METRIC_DEFINITIONS: MetricDefinition[] = [
   },
 ];
 
-/** 指标关系与核对判据（M1–M8），页面 A6 人工核对栏与报告可直接引用。 */
+/** Metric relations and check criteria (M1-M8) for the A6 manual check column. */
 export const METRIC_INVARIANTS: Array<{
   id: string;
   statement: string;
@@ -137,14 +140,14 @@ export const METRIC_INVARIANTS: Array<{
   },
 ];
 
-/** 保留两位小数的百分数。 */
+/** Format a rate as a percentage with two decimal places. */
 export function formatPercent(rate: number): string {
   return `${(rate * 100).toFixed(2)}%`;
 }
 
 /**
- * 只遍历 Step[] 计算五个指标。
- * 统计口径：缺页率分母为访问次数；空序列缺页率/命中率均为 0。
+ * Compute the five metrics from Step[] only.
+ * Fault-rate denominator is the access count; an empty sequence yields 0.
  */
 export function computeStats(steps: Step[]): PagingStats {
   const accesses = steps.length;
@@ -166,8 +169,9 @@ export function computeStats(steps: Step[]): PagingStats {
 }
 
 /**
- * 校验一条运行结果是否满足指标关系 M1–M6，返回违反项（空数组 = 通过）。
- * 用于导出 JSON 前的断言，避免把不自洽的数据当作证据。
+ * Validate a run against M1-M6 and return the violated items (empty = pass).
+ * Used as an assertion before exporting JSON so inconsistent data is not treated
+ * as evidence.
  */
 export function validateRun(run: PagingRun): string[] {
   const problems: string[] = [];
@@ -225,7 +229,7 @@ export function validateRun(run: PagingRun): string[] {
   return problems;
 }
 
-/** 导出 JSON 的固定结构（成员五 C3 导出区使用）。 */
+/** Fixed JSON structure for the export section (Member 5 C3). */
 export interface RunExportPayload {
   schema: "os-paging-lab/run-export/v1";
   generatedAt: string;
@@ -238,8 +242,9 @@ export interface RunExportPayload {
 }
 
 /**
- * 构造导出 JSON。序列、页框数、三算法结果与生成时间由调用方组装；
- * 本函数只负责单次运行的结构与算法标签，不生成假数据。
+ * Build the export JSON. The caller assembles the sequence, frame count,
+ * algorithm results, and timestamp; this function only structures one run and
+ * does not generate fake data.
  */
 export function buildRunExport(
   run: PagingRun,

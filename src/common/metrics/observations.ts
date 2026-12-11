@@ -1,10 +1,12 @@
 /**
- * 页面置换实验 · A6「观察要点」生成（成员一）
+ * Page replacement lab - A6 observation-point generation (Member 1).
  * ---------------------------------------------------------------------------
- * 观察要点按「编号 = 轨迹区访问序号」组织：运行后从 Step[] 中找出关键步
- * （首次装入空框、首次淘汰、首次命中），生成可逐格对照的观察项。
- * 未运行时展示通用观察原则（编号为原则序号，不与访问序号混用）。
- * 口径依据：evidence/成员一/03_12步手推表.md 第 2 节手推方法。
+ * Observation points are organized by "number = visit number in the trace".
+ * After a run, key steps are extracted from Step[] (first load into an empty
+ * frame, first eviction, first hit) to produce items that map one-to-one to trace
+ * columns. Before a run, generic principles are shown with principle numbers
+ * instead of visit numbers.
+ * Source: the group's 12-step hand-trace table, section 2.
  */
 
 import { computeStats } from "./metrics.js";
@@ -19,16 +21,19 @@ export type ObservationKind =
 
 export interface ObservationPoint {
   id: string;
-  /** 对应轨迹区访问序号；通用原则为 null。 */
+  /** Visit number in the trace; null for generic principles. */
   visit: number | null;
-  /** 条目标题。 */
+  /** Item title. */
   title: string;
-  /** 具体观察内容（含本步实际页号/淘汰页）。 */
+  /** Concrete observation text (page numbers and evicted page included). */
   detail: string;
   kind: ObservationKind;
 }
 
-/** 通用观察原则：未运行或没有结果时展示，编号为原则序号而不是访问序号。 */
+/**
+ * Generic observation principles shown when there is no run yet; the index is a
+ * principle number, not a visit number.
+ */
 export const GENERAL_OBSERVATIONS: ObservationPoint[] = [
   {
     id: "G1",
@@ -72,8 +77,9 @@ export const GENERAL_OBSERVATIONS: ObservationPoint[] = [
 ];
 
 /**
- * 从逐步轨迹生成观察要点。返回按访问序号升序的 3–4 条，编号即轨迹列号。
- * 序列为空时返回空数组（页面显示通用原则）。
+ * Build observation points from a step trace. Returns 3-4 items sorted by visit
+ * number; the number is the trace column number. An empty sequence returns an
+ * empty array (the page shows generic principles instead).
  */
 export function buildObservations(
   steps: Step[],

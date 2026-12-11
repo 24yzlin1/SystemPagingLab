@@ -1,7 +1,8 @@
 /**
- * 统一模拟入口：校验输入、按算法分派、调用 computeStats 算统计并组装 PagingRun。
- * 三个算法分支均返回 Step[]，实现分别在 fifo.ts / lru.ts / clock.ts。
- * 数据类型见 types.ts，统计口径见 metrics.ts。
+ * Unified simulation entry: validate input, dispatch by algorithm, compute stats
+ * with computeStats, and assemble a PagingRun. Every branch returns Step[]; the
+ * implementations live in fifo.ts / lru.ts / clock.ts. Data contracts are in
+ * types.ts, metric definitions in metrics.ts.
  */
 
 import {
@@ -16,7 +17,7 @@ import { simulateFIFO } from "./fifo.js";
 import { simulateLRU } from "./lru.js";
 import { simulateClock } from "./clock.js";
 
-/** 返回问题描述，空数组表示校验通过。 */
+/** Return problem descriptions; an empty array means validation passed. */
 export function validateInput(
   sequence: number[],
   frames: number,
@@ -36,10 +37,16 @@ export function validateInput(
       `访问序列过长：最多 ${EXPERIMENT_LIMITS.maxSequenceLength} 次访问，当前 ${sequence.length} 次。`,
     );
   }
-  for (let i = 0; i < sequence.length; i += 1) {
-    const page = sequence[i];
+  for (
+    let sequencePosition = 0;
+    sequencePosition < sequence.length;
+    sequencePosition += 1
+  ) {
+    const page = sequence[sequencePosition];
     if (!Number.isInteger(page) || page < 0) {
-      problems.push(`第 ${i + 1} 个页号非法：${page}（只允许非负整数）。`);
+      problems.push(
+        `第 ${sequencePosition + 1} 个页号非法：${page}（只允许非负整数）。`,
+      );
     }
   }
   if (!Number.isInteger(frames)) {
@@ -58,7 +65,7 @@ export function validateInput(
   return problems;
 }
 
-/** 按算法名分派到对应分支。 */
+/** Dispatch to the algorithm branch by name. */
 export function runAlgorithm(
   sequence: number[],
   frames: number,
@@ -74,7 +81,10 @@ export function runAlgorithm(
   }
 }
 
-/** 运行一次模拟并返回 PagingRun，统计由 computeStats 从同一份 Step[] 算出。 */
+/**
+ * Run one simulation and return a PagingRun; stats are derived from the same
+ * Step[] via computeStats.
+ */
 export function simulate(
   sequence: number[],
   frames: number,
@@ -94,7 +104,7 @@ export function simulate(
   };
 }
 
-/** 用同一序列和页框数跑完三种算法，供对照与导出使用。 */
+/** Run all three algorithms on the same sequence and frame count. */
 export function simulateAll(sequence: number[], frames: number): PagingRun[] {
   return PAGING_ALGORITHMS.map((algorithm) =>
     simulate(sequence, frames, algorithm),

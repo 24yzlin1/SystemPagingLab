@@ -17,9 +17,11 @@
 | 页框组件   | `../../src/pages/lab/FrameCell.svelte`                                           | 单个页框格子，普通/命中/装入三态着色，Clock 附引用位与指针；状态区与历史表共用                                                    |
 | 对比图组件 | `../../src/pages/compare/CompareChart.svelte`                                    | 页框 2–5 × 三算法共 12 条横条，反转项加文字标记；在对照页接入                                                                     |
 | 对照页     | `../../src/pages/compare/CompareTab.svelte`                                      | 按页框 2–5 跑 `simulateAll`，结果交给 `CompareChart.svelte`                                                                       |
-| 样式变量   | `../../src/app.css`                                                              | `--hit`、`--compare-fifo/lru/clock` 语义色及 `@theme` 注册                                                                        |
+| 样式变量   | `../../src/app.css`                                                              | `--hit`、`--chart-1/2/3` 语义色及 `@theme` 注册                                                                                   |
 | 表格组件   | `../../src/lib/components/ui/table/`                                             | shadcn-svelte Table，历史记录表使用                                                                                               |
 | 个人分析   | `../../individual/何思媚（成员二）个人分析_FIFO与Belady.md`                      | 按"我最初怎么判断 → 亲手推了哪次 → 核验后修正了什么"写                                                                            |
+| 证据截图   | `成员二_证据截图1.png`                                                           | 对照页截图：红框标出 FIFO 3 帧 9 次、4 帧 10 次与「反转」标记                                                                     |
+| 证据截图   | `成员二_证据截图2.png`                                                           | 实验页截图：红框标出第 5、8、12 次访问在 3 帧与 4 帧下的结果                                                                      |
 
 > LRU 与 Clock 的正式实现位于 `src/common/algorithms/lru.ts` 与 `clock.ts`（成员三提供），由 `simulate.ts` 一并按算法名分派；Clock 规则声明见 `src/common/algorithms/clockRules.ts`。
 
@@ -111,6 +113,8 @@ simulateClock(sequence: number[], frames: number): Step[]
 | 第 12 次 | 累计缺页数 4 帧首次超过 3 帧（10 vs 9），Belady 按总数定义在此成立                            |
 
 **结论边界**：上述反转只在本次序列、页框 2–5 范围内观察到，不证明 FIFO 普遍更差，也不证明多给页框一定更少。
+
+上述两页的截图见第 1 节交付清单。
 
 ---
 

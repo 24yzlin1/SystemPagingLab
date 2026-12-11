@@ -14,14 +14,14 @@
 
 序列：`1,2,3,4,1,2,5,1,2,3,4,5`
 
-原始输出：`evidence/成员二/data/belady_fifo_runs.json`，可用 `evidence/成员二/tools/verify-belady.mjs` 复算。
+复现方式：对照页并列显示页框 2–5 帧，FIFO 行 3 帧为 9 次、4 帧为 10 次，4 帧行标注「反转」；实验页在设置抽屉切换 3/4 帧，可逐帧查看对应的装入与淘汰。
 
 | 页框数 | 缺页次数 | 缺页率 |
 | ------ | -------- | ------ |
 | 3 帧   | 9        | 75.00% |
 | 4 帧   | 10       | 83.33% |
 
-我对着 JSON 的 steps 逐格手推，其中有三次关键访问：
+我对着 `Step[]` 逐步手推，其中有三次关键访问：
 
 - **第 5 次访问页 1**：3 帧时页 1 已在第 4 次被踢走 → 缺页；4 帧时还在 → 命中。这是两边第一次结果不同，方向正常（多给框更好）。
 - **第 8 次访问页 1**：3 帧时页 1 还在 → 命中；4 帧时已在第 7 次装入页 5 时被踢走 → 缺页。这是第一次"多给框反而更差"的反向差异；但此刻累计 4 帧 6 次 < 3 帧 7 次，总数上 4 帧仍领先。
@@ -42,10 +42,10 @@
 
 ## 四、个人贡献位置
 
-我负责三块：FIFO 算法与公共入口、Belady 双帧对照与原始证据，以及把 `Step[]` 渲染成实验面板、页框格子与对比图的可视化组件和页面接线，具体落位如下：
+我负责三块：FIFO 算法与公共入口、Belady 双帧对照与反转判定，以及把 `Step[]` 渲染成实验面板、页框格子与对比图的可视化组件和页面接线，具体落位如下：
 
-**在证据链里**：我写的 FIFO 算出 `Step[]`，由公共入口 `src/common/algorithms/simulate.ts` 打包成 `PagingRun`，实验页交给 `PagingPanel.svelte` 画成页框图、命中/淘汰提示与逐行历史记录，对照页交给 `CompareChart.svelte` 画成 12 条对比图。这条链往下是复算、写报告与网页上线——我是第一环，没有我的 `Step[]` 和双帧对照，后面几环都没有可核对的数据。
+**在证据链里**：我写的 FIFO 算出 `Step[]`，由公共入口 `src/common/algorithms/simulate.ts` 打包成 `PagingRun`，实验页交给 `PagingPanel.svelte` 画成页框图、命中/淘汰提示与逐行历史记录，对照页交给 `CompareChart.svelte` 画成 12 条对比图。这条链往下是核验、写报告与网页上线——我是第一环，没有我的 `Step[]` 和双帧对照，后面几环都没有可核对的数据。
 
 **在网页里**：实验页把 FIFO / LRU / Clock 分成三个页签，每个页签用 `PagingPanel.svelte` 渲染，共用我抽出的圆形页框组件 `FrameCell.svelte`，历史记录表用 shadcn Table；对照页用 `CompareChart.svelte` 画缺页对比图，三个页签、对照页的接线，以及命中/装入/三算法横条的语义配色也由我完成。
 
-**交付文件**：算法与公共入口 `src/common/algorithms/fifo.ts`、`simulate.ts`、`belady.ts`；实验页 `src/pages/lab/PagingPanel.svelte`、`FrameCell.svelte`、`FifoPanel.svelte`、`LruPanel.svelte`、`ClockPanel.svelte`；对照页 `src/pages/compare/CompareChart.svelte`、`CompareTab.svelte`；样式变量与表格组件 `src/app.css`、`src/lib/components/ui/table/`；证据 `evidence/成员二/tools/verify-belady.mjs`、`evidence/成员二/data/belady_fifo_runs.json`；文档 `evidence/成员二/README.md` 与本篇个人分析。
+**交付文件**：算法与公共入口 `src/common/algorithms/fifo.ts`、`simulate.ts`、`belady.ts`；实验页 `src/pages/lab/PagingPanel.svelte`、`FrameCell.svelte`、`FifoPanel.svelte`、`LruPanel.svelte`、`ClockPanel.svelte`；对照页 `src/pages/compare/CompareChart.svelte`、`CompareTab.svelte`；样式变量与表格组件 `src/app.css`、`src/lib/components/ui/table/`；文档 `evidence/成员二/README.md` 与本篇个人分析。

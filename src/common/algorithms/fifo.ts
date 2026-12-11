@@ -1,19 +1,19 @@
 /**
- * LRU 分支：按最近使用顺序维护，满框时淘汰最久未使用的页。
- * 命中时把该页移到最近使用端；新页装入最小编号空框；只产出 Step[]。
+ * FIFO 分支：按装入顺序维护队列，满框时淘汰最早装入的页。
+ * 命中不改变队列；新页装入最小编号空框；只产出 Step[]。
  */
 
-import type { Step, StepResult } from "./types.js";
+import type { Step, StepResult } from "../types/paging.js";
 
 /**
- * LRU 逐步轨迹。
+ * FIFO 逐步轨迹。
  * @param sequence 访问序列（非负整数）
  * @param frames 页框数（2–5）
  */
-export function simulateLRU(sequence: number[], frames: number): Step[] {
+export function simulateFIFO(sequence: number[], frames: number): Step[] {
   const framesAfter: Array<number | null> = Array(frames).fill(null);
-  /** 最近使用队列，首元素为最久未使用（LRU），尾元素为最近使用（MRU）。 */
-  const recentlyUsed: number[] = [];
+  /** 装入队列，首元素为最早装入的页。 */
+  const queue: number[] = [];
   const steps: Step[] = [];
 
   for (let i = 0; i < sequence.length; i += 1) {
@@ -23,27 +23,21 @@ export function simulateLRU(sequence: number[], frames: number): Step[] {
 
     const residentFrame = framesAfter.indexOf(page);
     if (residentFrame >= 0) {
-      // 命中：更新最近使用队列
+      // 命中不改队列
       result = "hit";
-      const idx = recentlyUsed.indexOf(page);
-      if (idx >= 0) {
-        recentlyUsed.splice(idx, 1);
-        recentlyUsed.push(page);
-      }
     } else {
-      // 缺页
       result = "fault";
       const emptyFrame = framesAfter.indexOf(null);
       if (emptyFrame >= 0) {
-        // 有空框
+        // 装入最小编号空框
         framesAfter[emptyFrame] = page;
-        recentlyUsed.push(page);
+        queue.push(page);
       } else {
-        // 满框：淘汰最久未使用的（队首）
-        evictedPage = recentlyUsed.shift() ?? null;
+        // 满框：淘汰队首，在它原来的位置装入新页
+        evictedPage = queue.shift() ?? null;
         const victimFrame = framesAfter.indexOf(evictedPage);
         framesAfter[victimFrame] = page;
-        recentlyUsed.push(page);
+        queue.push(page);
       }
     }
 

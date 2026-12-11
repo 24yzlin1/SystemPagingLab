@@ -1,6 +1,6 @@
 /** Belady 反转检测：从同序列、不同页框数的运行结果中找出 faults(F+1) > faults(F) 的情况。 */
 
-import type { PagingRun } from "./types.js";
+import type { PagingRun } from "../types/paging.js";
 
 export interface BeladyReversal {
   /** 较小页框数。 */

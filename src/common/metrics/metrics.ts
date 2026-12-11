@@ -6,8 +6,13 @@
  * 口径依据：evidence/成员一/01_模型与指标口径.md 第 2–5 节。
  */
 
-import type { PagingAlgorithm, PagingRun, PagingStats, Step } from "./types.js";
-import { ALGORITHM_LABELS } from "./types.js";
+import type {
+  PagingAlgorithm,
+  PagingRun,
+  PagingStats,
+  Step,
+} from "../types/paging.js";
+import { ALGORITHM_LABELS } from "../types/paging.js";
 
 /** 指标的业务定义（静态内容，不随运行变化）。 */
 export interface MetricDefinition {

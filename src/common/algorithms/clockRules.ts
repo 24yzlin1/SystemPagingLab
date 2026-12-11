@@ -7,7 +7,7 @@
  * 修改本文件 = 修改本组 Clock 口径：必须同步通知成员三（实现）与成员四（复算）。
  */
 
-import type { PagingAlgorithm } from "./types.js";
+import type { PagingAlgorithm } from "../types/paging.js";
 
 /** 声明的状态常量：成员三实现时必须使用这些值。 */
 export const CLOCK_STATE = {

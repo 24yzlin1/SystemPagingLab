@@ -1,29 +1,84 @@
 <script lang="ts">
-  import HypothesisVote from "@/pages/lab/HypothesisVote.svelte";
-  import MetricGlossary from "@/pages/lab/MetricGlossary.svelte";
-  import ObservationPoints from "@/pages/lab/ObservationPoints.svelte";
-  import StepCapsules from "@/pages/lab/StepCapsules.svelte";
+  import { getContext } from "svelte";
+
+  import * as Tabs from "$lib/components/ui/tabs";
+
+  import PlaybackBar from "@/common/PlaybackBar.svelte";
+  import SettingsDrawer from "@/common/SettingsDrawer.svelte";
+  import { paging } from "@/common/stores/paging.svelte";
+
+  import ClockPanel from "./ClockPanel.svelte";
+  import FifoPanel from "./FifoPanel.svelte";
+  import LruPanel from "./LruPanel.svelte";
+
+  const algorithmTabs = [
+    { value: "fifo", label: "FIFO" },
+    { value: "lru", label: "LRU" },
+    { value: "clock", label: "Clock" },
+  ];
+
+  const availableHeight = getContext<{ value: number }>("app:available-height");
+
+  let activeAlgorithm = $state("fifo");
 </script>
 
-<div class="space-y-4 px-6 py-4">
-  <!-- 成员一负责区块：A1 步骤胶囊 / A2 假设投票与指标口径 -->
-  <section class="space-y-3" aria-label="实验步骤、假设投票与指标口径">
-    <StepCapsules />
-    <!-- 待 A3/A4 合并后由控制条传入 hasRun 与当前输入对照说明；未传入时只显示投票入口 -->
-    <HypothesisVote />
-    <MetricGlossary />
-  </section>
+<div
+  class={["flex", "flex-col"]}
+  style:min-height={`${availableHeight.value}px`}
+>
+  <div
+    class={[
+      "z-9",
+      "sticky",
+      "top-28",
+      "h-14",
+      "px-6",
+      "flex",
+      "items-center",
+      "gap-4",
+      "bg-background/80",
+      "backdrop-blur-xs",
+    ]}
+  >
+    <div class={["grow", "overflow-x-scroll", "overflow-y-hidden"]}>
+      <Tabs.Root bind:value={activeAlgorithm} class={["w-full"]}>
+        <Tabs.List>
+          {#each algorithmTabs as tab (tab.value)}
+            <Tabs.Trigger value={tab.value}>{tab.label}</Tabs.Trigger>
+          {/each}
+        </Tabs.List>
+      </Tabs.Root>
+    </div>
+  </div>
 
-  <!-- 成员一负责区块：A6 观察要点栏（最终三栏布局待成员四/五接入另外两栏） -->
-  <section aria-label="观察要点">
-    <!-- 待 A4 合并后传入 steps={当前算法 Step[]}、frames={页框数}、algorithm={当前算法}；
-         运行后观察要点会按访问序号自动生成 -->
-    <ObservationPoints />
-  </section>
+  <!-- TODO -->
 
-  <!-- 以下区块不属于成员一，合并时由对应负责人接入：
-       A3 案例与参数控制条（成员四）
-       A4 三算法轨迹区（成员二）
-       A5 算法切换与差异标注（成员三）
-       A6 本步人工核对（成员四）、结论与边界（成员五） -->
+  {#if activeAlgorithm === "fifo"}
+    <FifoPanel
+      pageFrameCount={paging.pageFrameCount}
+      sequence={paging.sequence}
+      currentStepIndex={paging.currentStepIndex}
+    />
+  {/if}
+  {#if activeAlgorithm === "lru"}
+    <LruPanel
+      pageFrameCount={paging.pageFrameCount}
+      sequence={paging.sequence}
+      currentStepIndex={paging.currentStepIndex}
+    />
+  {/if}
+  {#if activeAlgorithm === "clock"}
+    <ClockPanel
+      pageFrameCount={paging.pageFrameCount}
+      sequence={paging.sequence}
+      currentStepIndex={paging.currentStepIndex}
+    />
+  {/if}
+
+  <PlaybackBar
+    exportFilename="paging-parameters.json"
+    exportContext={{ algorithm: activeAlgorithm }}
+  />
 </div>
+
+<SettingsDrawer />

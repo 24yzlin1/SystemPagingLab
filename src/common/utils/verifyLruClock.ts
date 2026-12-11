@@ -1,5 +1,5 @@
-import { simulateLRU } from "./lru.js";
-import { simulateClock } from "./clock.js";
+import { simulateLRU } from "../algorithms/lru.js";
+import { simulateClock } from "../algorithms/clock.js";
 
 const sequence = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5];
 const frames = 3;

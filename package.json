@@ -42,5 +42,10 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.1.1"
+  },
+  "dependencies": {
+    "mode-watcher": "^1.1.0",
+    "svelte-sonner": "^1.2.3",
+    "vaul-svelte": "^1.0.0-next.7"
   }
 }

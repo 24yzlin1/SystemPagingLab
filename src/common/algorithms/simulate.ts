@@ -10,8 +10,8 @@ import {
   type PagingAlgorithm,
   type PagingRun,
   type Step,
-} from "./types.js";
-import { computeStats } from "./metrics.js";
+} from "../types/paging.js";
+import { computeStats } from "../metrics/metrics.js";
 import { simulateFIFO } from "./fifo.js";
 import { simulateLRU } from "./lru.js";
 import { simulateClock } from "./clock.js";

@@ -8,7 +8,11 @@
  */
 
 import { computeStats } from "./metrics.js";
-import { ALGORITHM_LABELS, type PagingAlgorithm, type Step } from "./types.js";
+import {
+  ALGORITHM_LABELS,
+  type PagingAlgorithm,
+  type Step,
+} from "../types/paging.js";
 
 export type ObservationKind =
   "cold-fault" | "fault-no-evict" | "first-hit" | "first-eviction" | "summary";

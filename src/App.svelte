@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { setContext } from "svelte";
+  import { ModeWatcher } from "mode-watcher";
+
+  import { Toaster } from "$lib/components/ui/sonner";
   import * as Tabs from "$lib/components/ui/tabs";
 
   import CompareTab from "./pages/compare/CompareTab.svelte";
@@ -12,9 +16,35 @@
   ];
 
   let activeTab = $state("lab");
+  let headerHeight = $state(0);
+  let tabBarHeight = $state(0);
+  let screenHeight = $state(window.innerHeight);
+
+  const availableHeight = $derived(
+    Math.max(0, screenHeight - headerHeight - tabBarHeight),
+  );
+
+  setContext("app:available-height", {
+    get value(): number {
+      return availableHeight;
+    },
+  });
+
+  $effect(() => {
+    const updateScreenHeight = () => {
+      screenHeight = window.innerHeight;
+    };
+    updateScreenHeight();
+    window.addEventListener("resize", updateScreenHeight);
+    return () => window.removeEventListener("resize", updateScreenHeight);
+  });
 </script>
 
+<ModeWatcher />
+<Toaster position="top-center" />
+
 <header
+  bind:clientHeight={headerHeight}
   class={[
     "h-14",
     "px-6",
@@ -33,6 +63,7 @@
 
 <main class={["max-w-211", "mx-auto"]}>
   <div
+    bind:clientHeight={tabBarHeight}
     class={[
       "z-9",
       "sticky",

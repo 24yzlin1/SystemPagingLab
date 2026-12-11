@@ -3,7 +3,7 @@
  * 严格对照 evidence/成员一/02_Clock规则声明.md 与 clock-rules.ts 实现。
  */
 
-import type { Step, StepResult } from "./types.js";
+import type { Step, StepResult } from "../types/paging.js";
 
 /**
  * Clock 逐步轨迹。

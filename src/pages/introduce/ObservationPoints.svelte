@@ -1,82 +1,31 @@
 <script lang="ts">
-  /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let 才能保持 props 响应式；ESLint 无法识别该语义 */
-  import { Badge } from "$lib/components/ui/badge";
-  import * as Card from "$lib/components/ui/card";
-  import {
-    buildObservations,
-    GENERAL_OBSERVATIONS,
-  } from "@/common/metrics/observations";
-  import {
-    ALGORITHM_LABELS,
-    type PagingAlgorithm,
-    type Step,
-  } from "@/common/types/paging";
-
-  /**
-   * A6 观察要点栏（成员一）
-   * 页面规范：观察要点用编号列表，编号与轨迹区访问序号对应。
-   * 运行后从 Step[] 的关键步（首次装入空框/首次淘汰/首次命中）生成；
-   * 未运行时展示通用观察原则，编号为原则序号，不与访问序号混用。
-   * 证据：evidence/成员一/03_12步手推表.md 第 2、12 节。
-   */
-
-  interface Props {
-    /** 当前查看算法的逐步轨迹；为空表示尚未运行。 */
-    steps?: Step[];
-    /** 当前页框数，仅用于说明文案。 */
-    frames?: number;
-    /** 当前查看算法。 */
-    algorithm?: PagingAlgorithm;
-  }
-
-  let { steps = [], frames, algorithm = "fifo" }: Props = $props();
-
-  const hasResult = $derived(steps.length > 0);
-  const points = $derived(
-    hasResult ? buildObservations(steps, algorithm) : GENERAL_OBSERVATIONS,
-  );
-  const algorithmLabel = $derived(ALGORITHM_LABELS[algorithm]);
-  const description = $derived(
-    hasResult
-      ? `页框 ${frames ?? "—"} · 按当前轨迹关键步生成，编号对应轨迹区访问序号。`
-      : "尚未运行：先显示通用观察原则（编号为原则序号），运行后按当前序列生成。",
-  );
+  import * as Avatar from "$lib/components/ui/avatar";
+  import * as Item from "$lib/components/ui/item";
+  import { GENERAL_OBSERVATIONS } from "@/common/metrics/observations";
 </script>
 
-<Card.Root size="sm" class="h-full">
-  <Card.Header>
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <Card.Title>观察要点</Card.Title>
-      <Badge variant="outline">
-        {hasResult ? `编号 = 访问序号 · ${algorithmLabel}` : "通用原则"}
-      </Badge>
-    </div>
-    <Card.Description>{description}</Card.Description>
-  </Card.Header>
+<div class={["flex", "flex-col", "gap-2", "pb-8"]}>
+  <div class={["px-6"]}>
+    <p class={["truncate", "text-sm", "font-semibold"]}>观察要点</p>
+  </div>
 
-  <Card.Content class="space-y-2">
-    {#each points as point, index (point.id)}
-      <div class="flex gap-2">
-        <Badge
-          variant={hasResult ? "default" : "outline"}
-          class="mt-0.5 h-5 shrink-0 justify-center rounded-full px-1.5 font-mono text-xs tabular-nums"
-        >
-          {point.visit ?? index + 1}
-        </Badge>
-        <div class="space-y-0.5">
-          <p class="text-sm font-medium text-foreground">{point.title}</p>
-          <p class="text-sm leading-6 text-muted-foreground">
-            {point.detail}
-          </p>
-        </div>
-      </div>
-    {/each}
-  </Card.Content>
-
-  <Card.Footer class="flex-col items-start">
-    <p class="text-xs leading-5 text-muted-foreground">
-      手推样例：evidence/成员一/03_12步手推表.md 第 2、12
-      节；每条编号都能在轨迹区找到对应访问列。
-    </p>
-  </Card.Footer>
-</Card.Root>
+  <div class={["px-6"]}>
+    <Item.Root variant="muted" class={["flex-col", "items-stretch", "p-2"]}>
+      {#each GENERAL_OBSERVATIONS as observation, position (observation.id)}
+        <Item.Root class={["px-2"]}>
+          <Item.Media class={["size-8"]}>
+            <Avatar.Root class={["rounded-lg"]}>
+              <Avatar.Fallback>{position + 1}</Avatar.Fallback>
+            </Avatar.Root>
+          </Item.Media>
+          <Item.Content>
+            <Item.Title>{observation.title}</Item.Title>
+            <Item.Description class={["line-clamp-none"]}>
+              {observation.detail}
+            </Item.Description>
+          </Item.Content>
+        </Item.Root>
+      {/each}
+    </Item.Root>
+  </div>
+</div>

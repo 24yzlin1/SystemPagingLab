@@ -1,91 +1,96 @@
 <script lang="ts">
-  import { Badge } from "$lib/components/ui/badge";
-  import * as Card from "$lib/components/ui/card";
-  import { Separator } from "$lib/components/ui/separator";
+  import type { Component } from "svelte";
   import {
-    METRIC_DEFINITIONS,
-    METRIC_INVARIANTS,
-  } from "@/common/metrics/metrics";
-  import { MODEL_ASSUMPTIONS } from "@/common/types/paging";
+    RiBarChartLine,
+    RiCheckLine,
+    RiDeleteBinLine,
+    RiErrorWarningLine,
+    RiPercentLine,
+  } from "remixicon-svelte";
 
-  /**
-   * A2 指标口径卡（成员一）
-   * 页面规范：放在假设投票下方，逐条列出命中、缺页、淘汰、缺页次数、缺页率；
-   * 指标定义为静态内容，不随运行变化；指标数字统一等宽。
-   * 证据：evidence/成员一/01_模型与指标口径.md
-   */
+  import * as Item from "$lib/components/ui/item";
 
-  const modelSummary = MODEL_ASSUMPTIONS.slice(0, -1)
-    .map((assumption) => assumption.title)
-    .join(" · ");
+  interface MetricEntry {
+    id: string;
+    title: string;
+    description: string;
+    icon: Component;
+  }
+
+  // Experimental principle copy for the introduction; canonical definitions
+  // live in src/common/metrics/metrics.ts.
+  const metricEntries: MetricEntry[] = [
+    {
+      id: "hit",
+      title: "命中",
+      description:
+        "访问页已在页框中，页框内容不变，本次访问无需装入新页，缺页次数不增加。",
+      icon: RiCheckLine,
+    },
+    {
+      id: "fault",
+      title: "缺页",
+      description:
+        "访问页不在任何页框中，必须装入；页框未满时直接装入空页框，只有页框已满才会发生淘汰。",
+      icon: RiErrorWarningLine,
+    },
+    {
+      id: "eviction",
+      title: "淘汰",
+      description:
+        "缺页且所有页框已被占用时，按当前算法移出一个驻留页，再把访问页装入。",
+      icon: RiDeleteBinLine,
+    },
+    {
+      id: "fault-count",
+      title: "缺页次数",
+      description:
+        "整条访问序列中发生缺页的次数，等于装入空页框的次数加上淘汰次数。",
+      icon: RiBarChartLine,
+    },
+    {
+      id: "fault-rate",
+      title: "缺页率",
+      description:
+        "缺页次数占访问次数的比例，计算为缺页次数 ÷ 访问次数 × 100%。",
+      icon: RiPercentLine,
+    },
+  ];
 </script>
 
-<Card.Root>
-  <Card.Header>
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <Card.Title>指标口径 · 五个指标</Card.Title>
-      <Badge variant="outline">静态口径</Badge>
-    </div>
-    <Card.Description>
-      与轨迹区的「命中 / 缺页 / 淘汰」标记一一对应；程序、导出 JSON
-      与人工核对共用本口径，避免各写一套。
-    </Card.Description>
-  </Card.Header>
+<div class={["flex", "flex-col", "gap-2", "py-8"]}>
+  <div class={["px-6"]}>
+    <p class={["truncate", "text-sm", "font-semibold"]}>实验原理</p>
+  </div>
 
-  <Card.Content class="space-y-3">
-    {#each METRIC_DEFINITIONS as metric, index (metric.id)}
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-sm font-medium text-foreground">{metric.name}</span>
-          <Badge variant="outline">{metric.kind}</Badge>
-          {#if metric.badgeVariant && metric.badgeLabel}
-            <Badge variant={metric.badgeVariant}>{metric.badgeLabel}</Badge>
-          {/if}
-        </div>
-        <p class="text-sm leading-6 text-muted-foreground">
-          {metric.summary}
-        </p>
-        <p class="text-sm leading-6 text-muted-foreground">{metric.rule}</p>
-        {#if metric.formula}
-          <p class="font-mono text-xs tabular-nums text-foreground">
-            {metric.formula}
-          </p>
-        {/if}
-        <p class="text-xs text-muted-foreground">
-          记录字段：<span class="font-mono text-foreground">
-            {metric.recordField}
-          </span>
-        </p>
-      </div>
-      {#if index < METRIC_DEFINITIONS.length - 1}
-        <Separator />
-      {/if}
-    {/each}
-  </Card.Content>
-
-  <Card.Footer class="flex-col items-start gap-2">
-    <div class="w-full space-y-1">
-      <p class="text-xs font-medium text-foreground">
-        指标关系（核对时逐条检查）
-      </p>
-      <div class="grid gap-1 sm:grid-cols-2">
-        {#each METRIC_INVARIANTS as invariant (invariant.id)}
-          <p class="text-xs leading-5 text-muted-foreground">
-            <span class="font-mono text-foreground">{invariant.id}</span>
-            {invariant.statement}
-          </p>
-        {/each}
-      </div>
-    </div>
-    <Separator />
-    <div class="w-full space-y-1">
-      <p class="text-xs font-medium text-foreground">模型假设（本组声明）</p>
-      <p class="text-xs leading-5 text-muted-foreground">
-        {modelSummary}；全部计算在浏览器本地完成，不联网、不上传。
-      </p>
-    </div>
-    <p class="text-xs text-muted-foreground">
-      口径来源：evidence/成员一/01_模型与指标口径.md；实现：src/lib/paging/metrics.ts
+  <div class={["px-6"]}>
+    <p class={["text-sm", "leading-7", "text-muted-foreground"]}>
+      页面置换实验模拟操作系统在有限页框里装入页面的过程。程序按访问序列逐个访问页号：页已经在页框中称为命中；不在页框中称为缺页，需要把该页装入；如果页框已经装满，还要按算法规则移出一页，这就是淘汰。FIFO
+      淘汰最早装入的页，LRU 淘汰最久未使用的页，Clock
+      从指针处扫描并淘汰第一个引用位为 0
+      的页框。缺页次数和缺页率用来衡量不同算法在相同输入下的表现。
     </p>
-  </Card.Footer>
-</Card.Root>
+  </div>
+
+  <div class={["px-6"]}>
+    <Item.Root variant="muted" class={["flex-col", "items-stretch", "p-2"]}>
+      {#each metricEntries as metricEntry (metricEntry.id)}
+        {@const MetricIcon = metricEntry.icon}
+        <Item.Root class={["px-2"]}>
+          <Item.Media
+            variant="icon"
+            class={["size-8", "rounded-lg", "bg-background"]}
+          >
+            <MetricIcon />
+          </Item.Media>
+          <Item.Content>
+            <Item.Title>{metricEntry.title}</Item.Title>
+            <Item.Description class={["line-clamp-none"]}>
+              {metricEntry.description}
+            </Item.Description>
+          </Item.Content>
+        </Item.Root>
+      {/each}
+    </Item.Root>
+  </div>
+</div>

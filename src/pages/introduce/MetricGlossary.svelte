@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { Badge } from "$lib/components/ui/badge/index.js";
-  import * as Card from "$lib/components/ui/card/index.js";
-  import { Separator } from "$lib/components/ui/separator/index.js";
-  import { METRIC_DEFINITIONS, METRIC_INVARIANTS } from "@/common/metrics.js";
-  import { MODEL_ASSUMPTIONS } from "@/common/types.js";
+  import { Badge } from "$lib/components/ui/badge";
+  import * as Card from "$lib/components/ui/card";
+  import { Separator } from "$lib/components/ui/separator";
+  import {
+    METRIC_DEFINITIONS,
+    METRIC_INVARIANTS,
+  } from "@/common/metrics/metrics";
+  import { MODEL_ASSUMPTIONS } from "@/common/types/paging";
 
   /**
    * A2 指标口径卡（成员一）

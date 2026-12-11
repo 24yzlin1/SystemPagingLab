@@ -1,13 +1,13 @@
 <script lang="ts">
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let */
-  import * as Card from "$lib/components/ui/card/index.js";
-  import { Badge } from "$lib/components/ui/badge/index.js";
+  import * as Card from "$lib/components/ui/card";
+  import { Badge } from "$lib/components/ui/badge";
   import {
     ALGORITHM_LABELS,
     type PagingAlgorithm,
     type PagingRun,
-  } from "@/common/types.js";
-  import { findReversals } from "@/common/belady.js";
+  } from "@/common/types/paging";
+  import { findReversals } from "@/common/algorithms/belady";
 
   /**
    * 缺页次数对比图：每行一个页框数，行内三条对应 FIFO / LRU / Clock。

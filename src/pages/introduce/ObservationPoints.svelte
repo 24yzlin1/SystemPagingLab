@@ -1,16 +1,16 @@
 <script lang="ts">
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let 才能保持 props 响应式；ESLint 无法识别该语义 */
-  import { Badge } from "$lib/components/ui/badge/index.js";
-  import * as Card from "$lib/components/ui/card/index.js";
+  import { Badge } from "$lib/components/ui/badge";
+  import * as Card from "$lib/components/ui/card";
   import {
     buildObservations,
     GENERAL_OBSERVATIONS,
-  } from "@/common/observations.js";
+  } from "@/common/metrics/observations";
   import {
     ALGORITHM_LABELS,
     type PagingAlgorithm,
     type Step,
-  } from "@/common/types.js";
+  } from "@/common/types/paging";
 
   /**
    * A6 观察要点栏（成员一）

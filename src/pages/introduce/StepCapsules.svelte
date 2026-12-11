@@ -1,6 +1,6 @@
 <script lang="ts">
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let 才能保持 props 响应式；ESLint 无法识别该语义 */
-  import { Badge } from "$lib/components/ui/badge/index.js";
+  import { Badge } from "$lib/components/ui/badge";
 
   /**
    * A1 步骤胶囊（成员一）

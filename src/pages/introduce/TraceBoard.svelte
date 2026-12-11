@@ -1,12 +1,12 @@
 <script lang="ts">
   /* eslint-disable prefer-const -- Svelte 5 的 $props() 解构必须用 let */
-  import * as Card from "$lib/components/ui/card/index.js";
-  import { Badge } from "$lib/components/ui/badge/index.js";
+  import * as Card from "$lib/components/ui/card";
+  import { Badge } from "$lib/components/ui/badge";
   import {
     ALGORITHM_LABELS,
     type PagingAlgorithm,
     type Step,
-  } from "@/common/types.js";
+  } from "@/common/types/paging";
 
   /**
    * 轨迹表：一行一次访问，列出访问后的页框快照、命中/缺页与被淘汰页。

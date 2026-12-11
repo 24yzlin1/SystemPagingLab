@@ -5,17 +5,19 @@
   import { Toaster } from "$lib/components/ui/sonner";
   import * as Tabs from "$lib/components/ui/tabs";
 
+  import IntroduceTab from "./pages/introduce/IntroduceTab.svelte";
   import CompareTab from "./pages/compare/CompareTab.svelte";
   import EvidenceTab from "./pages/evidence/EvidenceTab.svelte";
   import LabTab from "./pages/lab/LabTab.svelte";
 
   const tabOptions = [
+    { value: "introduce", label: "介绍" },
     { value: "lab", label: "实验" },
     { value: "compare", label: "对照" },
     { value: "evidence", label: "证据" },
   ];
 
-  let activeTab = $state("lab");
+  let activeTab = $state("introduce");
   let headerHeight = $state(0);
   let tabBarHeight = $state(0);
   let screenHeight = $state(window.innerHeight);
@@ -88,6 +90,9 @@
     </div>
   </div>
 
+  {#if activeTab === "introduce"}
+    <IntroduceTab />
+  {/if}
   {#if activeTab === "lab"}
     <LabTab />
   {/if}

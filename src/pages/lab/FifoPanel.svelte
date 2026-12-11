@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Item from "$lib/components/ui/item";
+  import PagingPanel from "./PagingPanel.svelte";
 
   let {
     pageFrameCount,
@@ -12,4 +12,9 @@
   } = $props();
 </script>
 
-<!-- TODO -->
+<PagingPanel
+  algorithm="fifo"
+  {pageFrameCount}
+  {sequence}
+  {currentStepIndex}
+/>

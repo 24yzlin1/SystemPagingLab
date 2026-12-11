@@ -1,7 +1,7 @@
 {
   "schema": "os-paging-lab/member2-belady/v1",
   "generatedAt": "2026-12-07T14:10:24.302Z",
-  "note": "FIFO Belady 双页框数对照，本组程序实跑，规则与 src/lib/paging/fifo.ts 一致。",
+  "note": "FIFO Belady 双页框数对照，本组程序实跑，规则与 src/common/algorithms/fifo.ts 一致。",
   "sequence": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
   "algorithm": "fifo",
   "runs": [

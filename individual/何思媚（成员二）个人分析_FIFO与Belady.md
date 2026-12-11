@@ -1,6 +1,6 @@
 # 个人分析 · 何思媚（成员二）
 
-题目二 页面置换策略与缺页现象验证 ｜ 本人主责：FIFO、Belady 双帧对照、轨迹渲染
+题目二 页面置换策略与缺页现象验证 ｜ 本人主责：FIFO、Belady 双帧对照、实验面板与对比图的可视化组件
 
 ## 一、初始假设：我最初怎样判断，为什么
 
@@ -42,10 +42,10 @@
 
 ## 四、个人贡献位置
 
-我负责三块：FIFO 算法、Belady 双帧对照，以及把 `Step[]` 渲染成轨迹与对比图这两个组件。具体落位如下。
+我负责三块：FIFO 算法与公共入口、Belady 双帧对照与原始证据，以及把 `Step[]` 渲染成实验面板、页框格子与对比图的可视化组件和页面接线，具体落位如下：
 
-**在证据链里**：我写的 FIFO 算出 `Step[]`，由公共入口 `simulate.ts` 打包，再交给 `TraceBoard.svelte` 画成逐行轨迹、`CompareChart.svelte` 画成 12 条对比图。这条链往下是成员四复算、成员五写报告、成员六挂进网页并上线——我是第一环，没有我的 `Step[]` 和双帧对照，后面几环都没有可核对的数据。
+**在证据链里**：我写的 FIFO 算出 `Step[]`，由公共入口 `src/common/algorithms/simulate.ts` 打包成 `PagingRun`，实验页交给 `PagingPanel.svelte` 画成页框图、命中/淘汰提示与逐行历史记录，对照页交给 `CompareChart.svelte` 画成 12 条对比图。这条链往下是复算、写报告与网页上线——我是第一环，没有我的 `Step[]` 和双帧对照，后面几环都没有可核对的数据。
 
-**在网页里**：区 3"三算法并排轨迹"和区 4"缺页对比图"用的是我的两个组件；答辩时拖页框 3 → 4 看 FIFO 反转，用的就是这份双帧对照和 B1 图。
+**在网页里**：实验页把 FIFO / LRU / Clock 分成三个页签，每个页签用 `PagingPanel.svelte` 渲染，共用我抽出的圆形页框组件 `FrameCell.svelte`，历史记录表用 shadcn Table；对照页用 `CompareChart.svelte` 画缺页对比图，三个页签、对照页的接线，以及命中/装入/三算法横条的语义配色也由我完成。
 
-**交付文件**：`fifo.ts`、`simulate.ts`、`belady.ts`、`TraceBoard.svelte`、`CompareChart.svelte`、`verify-belady.mjs`、`belady_fifo_runs.json`。
+**交付文件**：算法与公共入口 `src/common/algorithms/fifo.ts`、`simulate.ts`、`belady.ts`；实验页 `src/pages/lab/PagingPanel.svelte`、`FrameCell.svelte`、`FifoPanel.svelte`、`LruPanel.svelte`、`ClockPanel.svelte`；对照页 `src/pages/compare/CompareChart.svelte`、`CompareTab.svelte`；样式变量与表格组件 `src/app.css`、`src/lib/components/ui/table/`；证据 `evidence/成员二/tools/verify-belady.mjs`、`evidence/成员二/data/belady_fifo_runs.json`；文档 `evidence/成员二/README.md` 与本篇个人分析。

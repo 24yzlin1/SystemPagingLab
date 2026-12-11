@@ -103,7 +103,7 @@ for (let i = 0; i < SEQUENCE.length; i += 1) {
 const payload = {
   schema: "os-paging-lab/member2-belady/v1",
   generatedAt: new Date().toISOString(),
-  note: "FIFO Belady 双页框数对照，本组程序实跑，规则与 src/lib/paging/fifo.ts 一致。",
+  note: "FIFO Belady 双页框数对照，本组程序实跑，规则与 src/common/algorithms/fifo.ts 一致。",
   sequence: SEQUENCE,
   algorithm: "fifo",
   runs: [run3, run4],

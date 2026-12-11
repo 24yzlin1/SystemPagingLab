@@ -1,45 +1,128 @@
-# 成员二 · 证据索引与交接说明
+# 成员二 · 交付说明与证据索引
 
-> 责任人：成员二（FIFO + Belady + 轨迹渲染 + 公共入口）
-
----
-
-## 1. 证据清单
-
-| #   | 证据                                | 文件                                                        | 说明                                                                                                     |
-| --- | ----------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 1   | FIFO 3/4 帧 Belady 双帧对照原始输出 | `data/belady_fifo_runs.json`                                | 本组程序实跑，含每次访问的完整 Step[]、统计、反转检测，schema 为 `os-paging-lab/member2-belady/v1`       |
-| 2   | 自测脚本（可复算）                  | `../tools/verify-belady.mjs`                                | `node evidence/成员二/tools/verify-belady.mjs` 可重新生成上面 JSON，规则与 `src/lib/paging/fifo.ts` 一致 |
-| 3   | FIFO 正式实现                       | `../../src/lib/paging/fifo.ts`                              | 产出 Step[]，只做置换与记录，不算统计                                                                    |
-| 4   | 公共入口                            | `../../src/lib/paging/simulate.ts`                          | 校验 → 分派 → 调成员一 computeStats → 组装 PagingRun；三算法共用同一输入（M7）                           |
-| 5   | A4 轨迹组件                         | `../../src/lib/components/lab/TraceBoard.svelte`            | Step[] → 页框格子；当前行只定位高亮，不承载结论                                                          |
-| 6   | B1 对比图组件                       | `../../src/lib/components/lab/CompareChart.svelte`          | 页框 2–5 × 三算法 12 条横条，反转项加文字标记                                                            |
-| 7   | 个人分析                            | `../../individual/何思媚（成员二）个人分析_FIFO与Belady.md` | 按"我最初怎么判断 → 亲手推了哪次 → 核验后修正了什么"写                                                   |
+> 责任人：成员二（FIFO + Belady + 轨迹渲染 + 公共入口），
+> 路径以仓库根目录为基准，相对本文件的路径按 `evidence/成员二/` 计算。
 
 ---
 
-## 2. 本次实跑摘要
+## 1. 交付清单与证据索引
+
+| 类别 | 文件 | 说明 |
+| --- | --- | --- |
+| 公共入口 | `../../src/common/algorithms/simulate.ts` | 校验输入 → 按算法分派 → 调 `computeStats` → 组装 `PagingRun`；导出 `simulate` / `simulateAll` / `validateInput` / `runAlgorithm` |
+| FIFO 实现 | `../../src/common/algorithms/fifo.ts` | `simulateFIFO(sequence, frames): Step[]`，只做置换与记录，不另算统计 |
+| 反转检测 | `../../src/common/algorithms/belady.ts` | `findReversals` / `firstDifferenceVisit`，识别"多给页框反而缺页更多"的格子 |
+| 实验面板 | `../../src/pages/lab/PagingPanel.svelte` | 接收 `algorithm / pageFrameCount / sequence / currentStepIndex`，调 `simulate` 算 `Step[]`，渲染页框图、命中/淘汰提示与历史记录表 |
+| 算法页签 | `../../src/pages/lab/FifoPanel.svelte` / `LruPanel.svelte` / `ClockPanel.svelte` | 三个实验页签，各自把算法名传给 `PagingPanel` |
+| 页框组件 | `../../src/pages/lab/FrameCell.svelte` | 单个页框格子，普通/命中/装入三态着色，Clock 附引用位与指针；状态区与历史表共用 |
+| 对比图组件 | `../../src/pages/compare/CompareChart.svelte` | 页框 2–5 × 三算法共 12 条横条，反转项加文字标记；在对照页接入 |
+| 对照页 | `../../src/pages/compare/CompareTab.svelte` | 按页框 2–5 跑 `simulateAll`，结果交给 `CompareChart.svelte` |
+| 样式变量 | `../../src/app.css` | `--hit`、`--compare-fifo/lru/clock` 语义色及 `@theme` 注册 |
+| 表格组件 | `../../src/lib/components/ui/table/` | shadcn-svelte Table，历史记录表使用 |
+| 自测脚本（可复算） | `tools/verify-belady.mjs` | `node evidence/成员二/tools/verify-belady.mjs` 重新生成下面 JSON，规则与 `src/common/algorithms/fifo.ts` 一致 |
+| 原始证据 | `data/belady_fifo_runs.json` | 本组程序实跑，含完整 `Step[]`、统计与反转检测，schema 为 `os-paging-lab/member2-belady/v1` |
+| 个人分析 | `../../individual/何思媚（成员二）个人分析_FIFO与Belady.md` | 按"我最初怎么判断 → 亲手推了哪次 → 核验后修正了什么"写 |
+
+> LRU 与 Clock 的正式实现位于 `src/common/algorithms/lru.ts` 与 `clock.ts`（成员三提供），由 `simulate.ts` 一并按算法名分派；Clock 规则声明见 `src/common/algorithms/clockRules.ts`。
+
+---
+
+## 2. 接口约定
+
+三个分支统一签名，只返回 `Step[]`，不计算统计、不组装 `PagingRun`：
+
+```ts
+simulateFIFO (sequence: number[], frames: number): Step[]
+simulateLRU  (sequence: number[], frames: number): Step[]
+simulateClock(sequence: number[], frames: number): Step[]
+```
+
+`Step` 字段使用 `src/common/types/paging.ts`：`visit / page / result / evictedPage / framesAfter`；Clock 另加 `refBits / pointer`。Clock 实现逐条对照 `src/common/algorithms/clockRules.ts` 的 R1–R7，不改口径。
+
+统一入口 `simulate(sequence, frames, algorithm)` 返回 `PagingRun`，统计由 `src/common/metrics/metrics.ts` 的 `computeStats(steps)` 从同一份 `Step[]` 得出；`simulateAll(sequence, frames)` 用同一序列跑完三种算法，供对照页与导出使用。
+
+---
+
+## 3. 页面接入
+
+实验页的三个页签各自把算法名传给通用面板，页框数、序列、当前步由共享状态 `src/common/stores/paging.svelte.ts` 提供：
+
+```svelte
+<script lang="ts">
+  import PagingPanel from "./PagingPanel.svelte";
+
+  let {
+    pageFrameCount,
+    sequence,
+    currentStepIndex,
+  }: {
+    pageFrameCount: number;
+    sequence: number[];
+    currentStepIndex: number;
+  } = $props();
+</script>
+
+<PagingPanel
+  algorithm="fifo"
+  {pageFrameCount}
+  {sequence}
+  {currentStepIndex}
+/>
+```
+
+`LruPanel` 与 `ClockPanel` 结构相同，只把 `algorithm` 换成 `"lru"` / `"clock"`。`PagingPanel` 内部调 `simulate(sequence, pageFrameCount, algorithm).steps`，按 `currentStepIndex` 定位当前步。
+
+对照页按页框 2–5 跑一遍三算法，结果交给对比组件：
+
+```svelte
+<script lang="ts">
+  import { simulateAll } from "@/common/algorithms/simulate";
+  import CompareChart from "./CompareChart.svelte";
+
+  const runs = $derived.by(() => {
+    const results = [];
+    for (let frames = 2; frames <= 5; frames += 1) {
+      results.push(...simulateAll(paging.sequence, frames));
+    }
+    return results;
+  });
+</script>
+
+<CompareChart {runs} />
+```
+
+序列与页框数在设置抽屉里修改，播放/单步/重置由底部播放条控制，页面骨架负责整体高度与布局。
+
+---
+
+## 4. 自测与实跑结果
+
+```bash
+node evidence/成员二/tools/verify-belady.mjs
+```
 
 序列 `1,2,3,4,1,2,5,1,2,3,4,5`（12 次访问，符合短例 ≤12）：
 
 | 页框数 | 缺页次数 | 缺页率 |
-| ------ | -------- | ------ |
-| 3 帧   | 9        | 75.00% |
-| 4 帧   | 10       | 83.33% |
+| --- | ---- | ------ |
+| 3 帧 | 9    | 75.00% |
+| 4 帧 | 10   | 83.33% |
 
-**反转确认**：4 帧缺页 > 3 帧，Belady 异常成立。
+**反转确认**：PASS（4 帧缺页 > 3 帧，Belady 异常成立）。
 
 **三个关键访问序号**（答辩时别混）：
 
-| 序号     | 含义                                                                                          |
-| -------- | --------------------------------------------------------------------------------------------- |
-| 第 5 次  | 首次结果差异：3 帧缺页、4 帧命中，方向正常（多给框更好）                                      |
+| 序号     | 含义                                                           |
+| ------ | ------------------------------------------------------------ |
+| 第 5 次  | 首次结果差异：3 帧缺页、4 帧命中，方向正常（多给框更好）                               |
 | 第 8 次  | 首次单步反向差异：3 帧命中、4 帧缺页；累计 4 帧 6 次 < 3 帧 7 次，4 帧仍领先，尚未构成 Belady |
-| 第 12 次 | 累计缺页数 4 帧首次超过 3 帧（10 vs 9），Belady 按总数定义在此成立                            |
+| 第 12 次 | 累计缺页数 4 帧首次超过 3 帧（10 vs 9），Belady 按总数定义在此成立                  |
+
+**结论边界**：上述反转只在本次序列、页框 2–5 范围内观察到，不证明 FIFO 普遍更差，也不证明多给页框一定更少。
 
 ---
 
-## 3. 统计口径（与成员一一致）
+## 5. 统计口径（与成员一一致）
 
 - 缺页次数 = `result === "fault"` 的访问次数；
 - 缺页率 = 缺页次数 / 访问次数，保留两位小数百分数；
@@ -50,18 +133,26 @@
 
 ---
 
-## 4. 边界声明
+## 6. 边界声明
 
 - 上述反转只在**本次序列、页框 2–5** 范围内观察到；
 - 不证明"FIFO 普遍更差"，也不证明"多给页框一定更少"；
-- LRU 有栈性质，同输入下不应出现反转（由成员三提供轨迹与解释）；
+- LRU 有栈性质，同输入下不应出现反转（轨迹与解释见成员三交付）；
 - Clock 表现依赖本组声明的引用位更新规则（成员一 `02_Clock规则声明.md`）。
 
 ---
 
-## 5. 交接事项
+## 7. 备注
 
-- 给成员三：三个分支统一返回 `Step[]`，接口见 `docs/成员二_交接说明.md` 第 2 节；Clock 严格按 R1–R7。
-- 给成员四：`belady_fifo_runs.json` 可直接用于全量复算的 FIFO 部分；他不写算法，只逐格复核。
-- 给成员五：证据索引第 1、2 项可直接写进 C2；导出的 JSON 由成员五 C3 从 `simulate()` 结果组装。
-- 给成员六：组件接法见 `docs/成员二_交接说明.md` 第 3 节。
+- 统计只由成员一 `computeStats(steps)` 从 `Step[]` 遍历得出，不另写第二套。
+- 三算法共用同一序列与页框数，保证可比性。
+- 全部计算在浏览器本地完成，不联网、不上传访问序列与结果。
+
+---
+
+## 8. 交付与接入小结
+
+- FIFO、Belady、公共入口分别位于 `src/common/algorithms/` 下的 `fifo.ts`、`belady.ts`、`simulate.ts`；LRU 与 Clock 实现同目录，由成员三提供。
+- 实验页三个算法页签通过 `src/pages/lab/PagingPanel.svelte` 渲染，序列与页框数取共享状态，播放与单步由底部播放条控制。
+- 对照页 `src/pages/compare/CompareTab.svelte` 按页框 2–5 跑 `simulateAll`，结果交给 `CompareChart.svelte`。
+- 接口签名与页面接法见本文件第 2、3 节。

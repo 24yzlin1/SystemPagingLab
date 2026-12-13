@@ -1,7 +1,15 @@
 <script lang="ts">
   import * as Tabs from "$lib/components/ui/tabs";
 
-  const evidenceTabs = [{ value: "conclusion", label: "结论" }];
+  import ConclusionAndBoundaries from "./ConclusionAndBoundaries.svelte";
+  import Reproduce from "./Reproduce.svelte";
+  import VerificationMethod from "./VerificationMethod.svelte";
+
+  const evidenceTabs = [
+    { value: "conclusion", label: "结论与边界" },
+    { value: "verification", label: "验证方法" },
+    { value: "reproduce", label: "本地复现" },
+  ];
 
   let activeEvidenceTab = $state("conclusion");
 </script>
@@ -31,4 +39,12 @@
   </div>
 </div>
 
-<!-- TODO -->
+{#if activeEvidenceTab === "conclusion"}
+  <ConclusionAndBoundaries />
+{/if}
+{#if activeEvidenceTab === "verification"}
+  <VerificationMethod />
+{/if}
+{#if activeEvidenceTab === "reproduce"}
+  <Reproduce />
+{/if}

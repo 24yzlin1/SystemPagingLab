@@ -155,16 +155,34 @@
           class={[
             "border-t",
             "border-border/70",
+            "transition-colors",
+            "duration-300",
+            "ease-out",
+            "motion-reduce:transition-none",
             highlighted ? "bg-primary/10" : "",
           ]}
         >
           <Table.Cell
-            class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+            class={[
+              "px-2",
+              "py-1",
+              "text-center",
+              "font-mono",
+              "text-xs",
+              "tabular-nums",
+            ]}
           >
             {step.visit}
           </Table.Cell>
           <Table.Cell
-            class={["px-2", "py-1", "text-center", "font-mono", "font-medium"]}
+            class={[
+              "px-2",
+              "py-1",
+              "text-center",
+              "font-mono",
+              "font-medium",
+              "tabular-nums",
+            ]}
           >
             {step.page}
           </Table.Cell>
@@ -191,17 +209,40 @@
               <Badge variant="destructive" class={["text-xs"]}>缺页</Badge>
             {/if}
           </Table.Cell>
-          <Table.Cell class={["px-2", "py-1", "text-center", "text-xs"]}>
+          <Table.Cell
+            class={[
+              "px-2",
+              "py-1",
+              "text-center",
+              "font-mono",
+              "text-xs",
+              "tabular-nums",
+            ]}
+          >
             {step.evictedPage ?? "—"}
           </Table.Cell>
           {#if isClock}
             <Table.Cell
-              class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+              class={[
+                "px-2",
+                "py-1",
+                "text-center",
+                "font-mono",
+                "text-xs",
+                "tabular-nums",
+              ]}
             >
               {(step.refBits ?? []).join(" ")}
             </Table.Cell>
             <Table.Cell
-              class={["px-2", "py-1", "text-center", "font-mono", "text-xs"]}
+              class={[
+                "px-2",
+                "py-1",
+                "text-center",
+                "font-mono",
+                "text-xs",
+                "tabular-nums",
+              ]}
             >
               {step.pointer ?? "—"}
             </Table.Cell>

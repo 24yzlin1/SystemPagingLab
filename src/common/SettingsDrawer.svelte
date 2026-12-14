@@ -6,6 +6,7 @@
   import { Input } from "$lib/components/ui/input";
   import { Label } from "$lib/components/ui/label";
   import { Slider } from "$lib/components/ui/slider";
+  import { parseSequence } from "./experiments/cases";
 
   import { paging, saveSettings } from "./stores/paging.svelte";
 
@@ -20,28 +21,14 @@
     draftSequenceText = paging.sequence.join(", ");
   });
 
-  function parseSequence(text: string): number[] | null {
-    const tokens = text
-      .split(",")
-      .map((token) => token.trim())
-      .filter((token) => token.length > 0);
-    const values = tokens.map((token) => Number(token));
-    if (values.length === 0) {
-      return null;
-    }
-    if (values.some((value) => !Number.isInteger(value) || value < 0)) {
-      return null;
-    }
-    return values;
-  }
+  const parsed = $derived(parseSequence(draftSequenceText));
 
   function handleSave() {
-    const parsedSequence = parseSequence(draftSequenceText);
-    if (parsedSequence === null) {
-      toast.error("访问序列格式不正确");
+    if (parsed.error) {
+      toast.error(parsed.error);
       return;
     }
-    saveSettings(draftPageFrameCount, parsedSequence);
+    saveSettings(draftPageFrameCount, parsed.sequence);
     paging.isSettingsOpen = false;
     toast.success("设置已保存");
   }
@@ -67,12 +54,26 @@
         </div>
         <div class={["flex", "flex-col", "gap-3"]}>
           <Label for="access-sequence">访问序列</Label>
-          <Input id="access-sequence" bind:value={draftSequenceText} />
+          <Input
+            id="access-sequence"
+            bind:value={draftSequenceText}
+            aria-invalid={Boolean(parsed.error)}
+            aria-describedby="settings-sequence-error"
+          />
+          {#if parsed.error}<p
+              id="settings-sequence-error"
+              class="text-xs text-destructive"
+              aria-live="polite"
+            >
+              {parsed.error}
+            </p>{/if}
         </div>
       </div>
     </div>
     <Drawer.Footer class={["px-4", "py-8"]}>
-      <Button onclick={handleSave}>保存</Button>
+      <Button onclick={handleSave} disabled={Boolean(parsed.error)}>
+        保存
+      </Button>
     </Drawer.Footer>
   </Drawer.Content>
 </Drawer.Root>

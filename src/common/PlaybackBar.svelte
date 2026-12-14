@@ -1,4 +1,6 @@
 <script lang="ts">
+  /* eslint-disable prefer-const -- Svelte $props destructuring must stay reactive. */
+  import { onDestroy } from "svelte";
   import {
     RiArrowLeftSLine,
     RiArrowRightSLine,
@@ -25,13 +27,19 @@
   let {
     exportFilename,
     exportContext,
+    inline = false,
   }: {
     exportFilename: string;
     exportContext: Record<string, unknown>;
+    inline?: boolean;
   } = $props();
 
   const lastStepIndex = $derived(paging.sequence.length - 1);
   const isAtLastStep = $derived(paging.currentStepIndex >= lastStepIndex);
+
+  onDestroy(() => {
+    paging.isPlaying = false;
+  });
 
   $effect(() => {
     if (!paging.isPlaying) {
@@ -59,13 +67,9 @@
 
 <div
   class={[
-    "sticky",
-    "bottom-0",
-    "z-9",
-    "mt-auto",
-    "h-14",
-    "px-6",
+    inline ? "min-w-0" : "sticky bottom-0 z-9 mt-auto min-h-14 px-6",
     "flex",
+    "flex-wrap",
     "items-center",
     "justify-between",
     "gap-4",

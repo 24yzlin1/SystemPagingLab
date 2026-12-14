@@ -6,7 +6,10 @@
   import PlaybackBar from "@/common/PlaybackBar.svelte";
   import SettingsDrawer from "@/common/SettingsDrawer.svelte";
   import { paging } from "@/common/stores/paging.svelte";
+  import type { PagingAlgorithm } from "@/common/types/paging";
 
+  import CaseControls from "./CaseControls.svelte";
+  import ManualCheck from "./ManualCheck.svelte";
   import ClockPanel from "./ClockPanel.svelte";
   import FifoPanel from "./FifoPanel.svelte";
   import LruPanel from "./LruPanel.svelte";
@@ -19,18 +22,24 @@
 
   const availableHeight = getContext<{ value: number }>("app:available-height");
 
-  let activeAlgorithm = $state("fifo");
+  let activeAlgorithm = $state<PagingAlgorithm>("fifo");
 </script>
 
 <div
   class={["flex", "flex-col"]}
   style:min-height={`${availableHeight.value}px`}
 >
+  <div class="sticky top-28 z-8 bg-background/95 px-6 py-3 backdrop-blur-xs">
+    <CaseControls />
+    <PlaybackBar
+      inline
+      exportFilename="paging-parameters.json"
+      exportContext={{ algorithm: activeAlgorithm }}
+    />
+  </div>
   <div
     class={[
       "z-9",
-      "sticky",
-      "top-28",
       "h-14",
       "px-6",
       "flex",
@@ -50,8 +59,6 @@
       </Tabs.Root>
     </div>
   </div>
-
-  <!-- TODO -->
 
   {#if activeAlgorithm === "fifo"}
     <FifoPanel
@@ -75,10 +82,7 @@
     />
   {/if}
 
-  <PlaybackBar
-    exportFilename="paging-parameters.json"
-    exportContext={{ algorithm: activeAlgorithm }}
-  />
+  <ManualCheck algorithm={activeAlgorithm} />
 </div>
 
 <SettingsDrawer />

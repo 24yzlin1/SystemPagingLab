@@ -1,0 +1,4257 @@
+{
+  "schema": "os-paging-lab/member4-experiments/v1",
+  "generatedAt": "2026-12-14T11:55:02.474Z",
+  "manualReview": "pending",
+  "cases": [
+    {
+      "id": "cyclic",
+      "label": "循环",
+      "description": "四页反复循环，观察工作集能否装入页框。",
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4]
+    },
+    {
+      "id": "locality",
+      "label": "局部集中",
+      "description": "热页 1、2 反复访问，夹杂冷页 3、4，观察最近使用信息的作用。",
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2]
+    },
+    {
+      "id": "scan",
+      "label": "局部夹杂一次性扫描",
+      "description": "先访问页 1、2、3，再在热页 1、2 之间插入页 4–6 的一次性扫描。",
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2]
+    }
+  ],
+  "runs": [
+    {
+      "caseId": "cyclic",
+      "algorithm": "fifo",
+      "frames": 2,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 10,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "lru",
+      "frames": 2,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 10,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "clock",
+      "frames": 2,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null],
+          "refBits": [1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 4],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4],
+          "refBits": [1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 10,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "fifo",
+      "frames": 3,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 1, 3]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 1, 2]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [3, 1, 2]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 4, 2]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4, 1]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 4, 1]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [2, 3, 1]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 9,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "lru",
+      "frames": 3,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 1, 3]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 1, 2]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [3, 1, 2]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 4, 2]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4, 1]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 4, 1]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [2, 3, 1]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 9,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "clock",
+      "frames": 3,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null],
+          "refBits": [1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null],
+          "refBits": [1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 1, 3],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 1, 2],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [3, 1, 2],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 4, 2],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 4, 1],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 4, 1],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [2, 3, 1],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 3, 4],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 0,
+        "faults": 12,
+        "evictions": 9,
+        "faultRate": 1,
+        "hitRate": 0,
+        "faultRatePercent": "100.00%",
+        "hitRatePercent": "0.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "fifo",
+      "frames": 4,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "lru",
+      "frames": 4,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "clock",
+      "frames": 4,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null],
+          "refBits": [1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null],
+          "refBits": [1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "fifo",
+      "frames": 5,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "lru",
+      "frames": 5,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "cyclic",
+      "algorithm": "clock",
+      "frames": 5,
+      "sequence": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null],
+          "refBits": [1, 0, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null],
+          "refBits": [1, 1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 3,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 4,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "fifo",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 6,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "lru",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [1, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 6,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "clock",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null],
+          "refBits": [1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1],
+          "refBits": [1, 1],
+          "pointer": 1
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 1],
+          "refBits": [1, 1],
+          "pointer": 1
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4],
+          "refBits": [0, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [1, 4],
+          "refBits": [1, 1],
+          "pointer": 1
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 2],
+          "refBits": [0, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 6,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "fifo",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 1, 3]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [4, 1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [4, 1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 6,
+        "faults": 6,
+        "evictions": 3,
+        "faultRate": 0.5,
+        "hitRate": 0.5,
+        "faultRatePercent": "50.00%",
+        "hitRatePercent": "50.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "lru",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 2, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 4]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 4]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 1,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "clock",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null],
+          "refBits": [1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null],
+          "refBits": [1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 1, 3],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 1, 2],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [4, 1, 2],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [4, 1, 2],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 6,
+        "faults": 6,
+        "evictions": 3,
+        "faultRate": 0.5,
+        "hitRate": 0.5,
+        "faultRatePercent": "50.00%",
+        "hitRatePercent": "50.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "fifo",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "lru",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "clock",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null],
+          "refBits": [1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null],
+          "refBits": [1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "fifo",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "lru",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "locality",
+      "algorithm": "clock",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 1, 2, 4, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null],
+          "refBits": [1, 0, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null],
+          "refBits": [1, 1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 8,
+        "faults": 4,
+        "evictions": 0,
+        "faultRate": 0.3333,
+        "hitRate": 0.6667,
+        "faultRatePercent": "33.33%",
+        "hitRatePercent": "66.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "fifo",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 4]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [1, 6]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 6,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 2,
+        "faults": 10,
+        "evictions": 8,
+        "faultRate": 0.8333,
+        "hitRate": 0.1667,
+        "faultRatePercent": "83.33%",
+        "hitRatePercent": "16.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "lru",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 4]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [1, 6]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 6,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 2,
+        "faults": 10,
+        "evictions": 8,
+        "faultRate": 0.8333,
+        "hitRate": 0.1667,
+        "faultRatePercent": "83.33%",
+        "hitRatePercent": "16.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "clock",
+      "frames": 2,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null],
+          "refBits": [1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [3, 2],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [3, 1],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [2, 1],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [2, 4],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 4],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [1, 6],
+          "refBits": [1, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 6,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2],
+          "refBits": [1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 2,
+        "faults": 10,
+        "evictions": 8,
+        "faultRate": 0.8333,
+        "hitRate": 0.1667,
+        "faultRatePercent": "83.33%",
+        "hitRatePercent": "16.67%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "fifo",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 5, 3]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 5, 6]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 5, 6]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [1, 2, 6]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 5,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "lru",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 2, 4]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [5, 2, 4]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 6, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6, 1]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [2, 6, 1]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 6, 1]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [2, 6, 1]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 5,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "clock",
+      "frames": 3,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null],
+          "refBits": [1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null],
+          "refBits": [1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [4, 2, 3],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [4, 5, 3],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [4, 5, 6],
+          "refBits": [1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [1, 5, 6],
+          "refBits": [1, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 5,
+          "framesAfter": [1, 2, 6],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6],
+          "refBits": [1, 1, 0],
+          "pointer": 2
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 5,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "fifo",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [5, 2, 3, 4]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 6, 3, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [5, 6, 1, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6, 1, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [5, 6, 1, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [5, 6, 1, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 4,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "lru",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 2, 5, 4]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [6, 2, 5, 4]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [6, 1, 5, 4]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [6, 1, 5, 2]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 5, 2]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 5, 2]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 4,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "clock",
+      "frames": 4,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null],
+          "refBits": [1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null],
+          "refBits": [1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [5, 2, 3, 4],
+          "refBits": [1, 0, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [5, 6, 3, 4],
+          "refBits": [1, 1, 0, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [5, 6, 1, 4],
+          "refBits": [1, 1, 1, 0],
+          "pointer": 3
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 4,
+          "framesAfter": [5, 6, 1, 2],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [5, 6, 1, 2],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [5, 6, 1, 2],
+          "refBits": [1, 1, 1, 1],
+          "pointer": 0
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 4,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "fifo",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, 5]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [6, 2, 3, 4, 5]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [6, 1, 3, 4, 5]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [6, 1, 2, 4, 5]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 2, 4, 5]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 2, 4, 5]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 3,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "lru",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null]
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null]
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null]
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null]
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, 5]
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [1, 2, 6, 4, 5]
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6, 4, 5]
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6, 4, 5]
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6, 4, 5]
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 6, 4, 5]
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 6,
+        "faults": 6,
+        "evictions": 1,
+        "faultRate": 0.5,
+        "hitRate": 0.5,
+        "faultRatePercent": "50.00%",
+        "hitRatePercent": "50.00%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 69,
+        "failedChecks": []
+      }
+    },
+    {
+      "caseId": "scan",
+      "algorithm": "clock",
+      "frames": 5,
+      "sequence": [1, 2, 3, 1, 2, 4, 5, 6, 1, 2, 1, 2],
+      "steps": [
+        {
+          "visit": 1,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, null, null, null, null],
+          "refBits": [1, 0, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 2,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, null, null, null],
+          "refBits": [1, 1, 0, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 3,
+          "page": 3,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 4,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 5,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, null, null],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 6,
+          "page": 4,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, null],
+          "refBits": [1, 1, 1, 1, 0],
+          "pointer": 0
+        },
+        {
+          "visit": 7,
+          "page": 5,
+          "result": "fault",
+          "evictedPage": null,
+          "framesAfter": [1, 2, 3, 4, 5],
+          "refBits": [1, 1, 1, 1, 1],
+          "pointer": 0
+        },
+        {
+          "visit": 8,
+          "page": 6,
+          "result": "fault",
+          "evictedPage": 1,
+          "framesAfter": [6, 2, 3, 4, 5],
+          "refBits": [1, 0, 0, 0, 0],
+          "pointer": 1
+        },
+        {
+          "visit": 9,
+          "page": 1,
+          "result": "fault",
+          "evictedPage": 2,
+          "framesAfter": [6, 1, 3, 4, 5],
+          "refBits": [1, 1, 0, 0, 0],
+          "pointer": 2
+        },
+        {
+          "visit": 10,
+          "page": 2,
+          "result": "fault",
+          "evictedPage": 3,
+          "framesAfter": [6, 1, 2, 4, 5],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 3
+        },
+        {
+          "visit": 11,
+          "page": 1,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 2, 4, 5],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 3
+        },
+        {
+          "visit": 12,
+          "page": 2,
+          "result": "hit",
+          "evictedPage": null,
+          "framesAfter": [6, 1, 2, 4, 5],
+          "refBits": [1, 1, 1, 0, 0],
+          "pointer": 3
+        }
+      ],
+      "stats": {
+        "accesses": 12,
+        "hits": 4,
+        "faults": 8,
+        "evictions": 3,
+        "faultRate": 0.6667,
+        "hitRate": 0.3333,
+        "faultRatePercent": "66.67%",
+        "hitRatePercent": "33.33%"
+      },
+      "verification": {
+        "method": "independent-rule-replay/v1",
+        "passed": true,
+        "firstMismatchVisit": null,
+        "checkedFields": 93,
+        "failedChecks": []
+      }
+    }
+  ],
+  "provenance": {
+    "baseCommit": "98d3d3ff6dfc966510af1b2897d624785797de87",
+    "sourceSha256": {
+      "src/common/experiments/cases.ts": "c8f7273504cb9e0757e6bd08d492ff3fe0e4f42152fdecdadfc5306e1f76fa0a",
+      "src/common/experiments/verification.ts": "84866092cb90aa299df46f91f1aec77d8924e7982dca93f290132cdc73924b92",
+      "src/common/experiments/report.ts": "ac8bf429889f46a12c11df9b466703f8c9bbff6bf1e3e090229a54b7940ce1a6",
+      "src/common/algorithms/simulate.ts": "bf0bbd9e11c00d67a139d2bf895147c1920cb67c481523b6035656cd3b1f0fcf",
+      "src/common/algorithms/fifo.ts": "0034132c2132f22c02a0a487e48d6cabd26e2a696b0e7f66bfa65aabd04d7606",
+      "src/common/algorithms/lru.ts": "608c41f787b53a7193a28e28025c1344e80a690f98b284a7ceb118c0cfefb6e9",
+      "src/common/algorithms/clock.ts": "c87b41f834b6b2294617b421282918d92b993153c17824db3ef778cb549bcb95",
+      "src/common/metrics/metrics.ts": "357c36006646bfe423ceb2d2fdbd13d9659cc85edc33e91b8a795b703460c656",
+      "evidence/成员一/data/hand_traces.json": "340d61abfe0cea96974bd95118fdb0d853a192f841db76535ba8e38e6bdd7c2b"
+    },
+    "origin": "Browser export cross-checked against the current source",
+    "reviewer": "flgana (member 4)",
+    "manualReview": "pending",
+    "hashNormalization": "UTF-8 text with CRLF normalized to LF before SHA-256"
+  }
+}

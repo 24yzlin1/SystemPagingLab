@@ -60,81 +60,66 @@
   }
 </script>
 
-<div class={["flex", "flex-col", "gap-3"]}>
+<div class={["flex", "flex-col", "gap-3", "px-6", "py-8"]}>
   <p class={["truncate", "text-sm", "font-semibold"]}>缺页次数对比图</p>
-  {#if runs.length === 0}
-    <div
-      class={[
-        "flex",
-        "min-h-28",
-        "items-center",
-        "justify-center",
-        "text-sm",
-        "text-muted-foreground",
-      ]}
-    >
-      暂无对比数据：请先在控制条选择序列并运行
-    </div>
-  {:else}
-    <div class={["space-y-3"]}>
-      {#each frameOptions as frames (frames)}
-        {@const rowMax = maxFaultsInRow(frames)}
-        <div class={["grid", "grid-cols-[4rem_1fr]", "items-center", "gap-3"]}>
-          <div class={["text-sm", "font-medium", "tabular-nums"]}>
-            {frames} 帧
-          </div>
-          <div class={["space-y-1.5"]}>
-            {#each algorithms as algorithm (algorithm)}
-              {@const faults = faultsFor(algorithm, frames)}
-              {@const isReversed = reversedKeys.has(`${algorithm}:${frames}`)}
-              <div
+  <div class={["space-y-3"]}>
+    {#each frameOptions as frames (frames)}
+      {@const rowMax = maxFaultsInRow(frames)}
+      <div class={["grid", "grid-cols-[4rem_1fr]", "items-center", "gap-3"]}>
+        <div class={["text-sm", "font-medium", "tabular-nums"]}>
+          {frames} 帧
+        </div>
+        <div class={["space-y-1.5"]}>
+          {#each algorithms as algorithm (algorithm)}
+            {@const faults = faultsFor(algorithm, frames)}
+            {@const isReversed = reversedKeys.has(`${algorithm}:${frames}`)}
+            <div
+              class={[
+                "grid",
+                "grid-cols-[3.5rem_1fr_3.5rem_3rem]",
+                "items-center",
+                "gap-2",
+              ]}
+            >
+              <span class={["text-xs", "text-muted-foreground"]}>
+                {ALGORITHM_LABELS[algorithm]}
+              </span>
+              <div class={["h-5", "rounded-sm", "bg-muted"]}>
+                {#if faults !== null}
+                  <div
+                    class={["h-5", "rounded-sm", barColors[algorithm]]}
+                    style="width: {(faults / rowMax) * 100}%"
+                  ></div>
+                {/if}
+              </div>
+              <span
                 class={[
-                  "grid",
-                  "grid-cols-[3.5rem_1fr_3.5rem_3rem]",
-                  "items-center",
-                  "gap-2",
+                  "text-right",
+                  "text-xs",
+                  "tabular-nums",
+                  "text-muted-foreground",
                 ]}
               >
-                <span class={["text-xs", "text-muted-foreground"]}>
-                  {ALGORITHM_LABELS[algorithm]}
-                </span>
-                <div class={["h-5", "rounded-sm", "bg-muted"]}>
-                  {#if faults !== null}
-                    <div
-                      class={["h-5", "rounded-sm", barColors[algorithm]]}
-                      style="width: {(faults / rowMax) * 100}%"
-                    ></div>
-                  {/if}
-                </div>
-                <span
-                  class={[
-                    "text-right",
-                    "text-xs",
-                    "tabular-nums",
-                    "text-muted-foreground",
-                  ]}
-                >
-                  {faults === null ? "—" : `${faults} 次`}
-                </span>
-                <div>
-                  {#if isReversed && faults !== null}
-                    <Badge
-                      variant="destructive"
-                      class={["px-1.5", "py-0", "text-[11px]"]}
-                    >
-                      反转
-                    </Badge>
-                  {/if}
-                </div>
+                {faults === null ? "—" : `${faults} 次`}
+              </span>
+              <div>
+                {#if isReversed && faults !== null}
+                  <Badge
+                    variant="destructive"
+                    class={["px-1.5", "py-0", "text-[11px]"]}
+                  >
+                    反转
+                  </Badge>
+                {/if}
               </div>
-            {/each}
-          </div>
+            </div>
+          {/each}
         </div>
-      {/each}
-    </div>
-    <p class={["text-sm", "text-muted-foreground"]}>
-      反转判定：同一算法中，页框数增加但缺页次数上升。仅对本次序列与页框 2–5
-      成立，不代表算法普遍优劣。
-    </p>
-  {/if}
+      </div>
+    {/each}
+  </div>
+  <p class={["text-sm", "text-muted-foreground"]}>
+    反转判定：同一算法中，页框数增加但缺页次数上升。仅对本次序列与页框 2–5
+    成立，不代表算法普遍优劣。
+  </p>
 </div>

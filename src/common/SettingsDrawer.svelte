@@ -78,13 +78,6 @@
               aria-invalid={Boolean(parsed.error)}
               aria-describedby="settings-sequence-error"
             />
-            {#if parsed.error}<p
-                id="settings-sequence-error"
-                class="text-xs text-destructive"
-                aria-live="polite"
-              >
-                {parsed.error}
-              </p>{/if}
           </div>
         </div>
       </div>

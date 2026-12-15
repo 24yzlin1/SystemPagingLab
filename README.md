@@ -142,8 +142,8 @@ SystemPagingLab/
 │   │   └── SettingsDrawer.svelte
 │   └── lib/components/ui/          # shadcn-svelte 组件
 ├── docs/                           # 页面分工与设计规范
-├── evidence/                       # 手推表、规则声明、复算工具与原始数据
-├── individual/                     # 个人分析
+├── individual/                     # 数字子目录：个人实验记录 Markdown + assets 图片
+├── deprecate/                      # 归档的旧版 evidence 与 individual 材料
 ├── splash.png
 ├── package.json
 └── vite.config.ts
@@ -176,7 +176,7 @@ SystemPagingLab/
 - 对照页新增三算法逐次访问对齐矩阵：包含访问后页框、命中 / 缺页、淘汰页，以及 Clock 的引用位和指针。点击列头可定位实验步骤。
 - 实验页的「本步人工核对参考」逐项展示独立规则复算的预期值、正式程序输出和通过 / 不通过状态。自动复算不等于人工签核。
 - 对照页可导出当前三算法完整轨迹，或三类案例 × 页框 2–5 × 三算法的 36 组原始结果与复算状态；计算全部在本地完成。
-- 正式原始数据、复算表、交叉核对方法和交接说明见 [成员四证据索引](evidence/成员四/README.md)；分析稿见 [成员四个人分析](individual/成员四_案例设计与交叉核对.md)。
+- 个人实验材料按统一模板整理，见 [成员四实验证据记录](individual/4/README.md)；前端演示插图统一放在同目录的 `assets/` 中。
 
 ## 许可证
 

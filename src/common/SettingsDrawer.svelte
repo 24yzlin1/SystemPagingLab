@@ -6,7 +6,7 @@
   import { Input } from "$lib/components/ui/input";
   import { Label } from "$lib/components/ui/label";
   import { Slider } from "$lib/components/ui/slider";
-  import { parseSequence } from "./experiments/cases";
+  import { EXPERIMENT_CASES, parseSequence } from "./experiments/cases";
 
   import { paging, saveSettings } from "./stores/paging.svelte";
 
@@ -40,40 +40,59 @@
     <div class={["h-full", "px-4"]}>
       <div class={["flex", "flex-col", "gap-3", "w-full"]}>
         <div class={["flex", "flex-col", "gap-3"]}>
-          <Label for="page-frame-count">页框数量 {draftPageFrameCount}</Label>
-          <div class={["flex", "items-center", "gap-3"]}>
-            <Slider
-              id="page-frame-count"
-              type="single"
-              bind:value={draftPageFrameCount}
-              min={2}
-              max={5}
-              step={1}
-            />
+          <Label for="page-frame-count">预置案例</Label>
+          <div class={["overflow-x-scroll"]}>
+            <div class={["flex", "items-center", "gap-3"]}>
+              {#each EXPERIMENT_CASES as { label, sequence }}
+                <Button
+                  variant={draftSequenceText === sequence.join(", ")
+                    ? "default"
+                    : "secondary"}
+                  onclick={() => (draftSequenceText = sequence.join(", "))}
+                >
+                  {label}
+                </Button>
+              {/each}
+            </div>
           </div>
         </div>
-        <div class={["flex", "flex-col", "gap-3"]}>
-          <Label for="access-sequence">访问序列</Label>
-          <Input
-            id="access-sequence"
-            bind:value={draftSequenceText}
-            aria-invalid={Boolean(parsed.error)}
-            aria-describedby="settings-sequence-error"
-          />
-          {#if parsed.error}<p
-              id="settings-sequence-error"
-              class="text-xs text-destructive"
-              aria-live="polite"
-            >
-              {parsed.error}
-            </p>{/if}
+        <div class={["flex", "flex-col", "gap-3", "w-full"]}>
+          <div class={["flex", "flex-col", "gap-3"]}>
+            <Label for="page-frame-count">页框数量 {draftPageFrameCount}</Label>
+            <div class={["flex", "items-center", "gap-3"]}>
+              <Slider
+                id="page-frame-count"
+                type="single"
+                bind:value={draftPageFrameCount}
+                min={2}
+                max={5}
+                step={1}
+              />
+            </div>
+          </div>
+          <div class={["flex", "flex-col", "gap-3"]}>
+            <Label for="access-sequence">访问序列</Label>
+            <Input
+              id="access-sequence"
+              bind:value={draftSequenceText}
+              aria-invalid={Boolean(parsed.error)}
+              aria-describedby="settings-sequence-error"
+            />
+            {#if parsed.error}<p
+                id="settings-sequence-error"
+                class="text-xs text-destructive"
+                aria-live="polite"
+              >
+                {parsed.error}
+              </p>{/if}
+          </div>
         </div>
       </div>
+      <Drawer.Footer class={["px-4", "py-8"]}>
+        <Button onclick={handleSave} disabled={Boolean(parsed.error)}>
+          保存
+        </Button>
+      </Drawer.Footer>
     </div>
-    <Drawer.Footer class={["px-4", "py-8"]}>
-      <Button onclick={handleSave} disabled={Boolean(parsed.error)}>
-        保存
-      </Button>
-    </Drawer.Footer>
   </Drawer.Content>
 </Drawer.Root>

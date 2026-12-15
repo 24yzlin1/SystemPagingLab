@@ -67,7 +67,7 @@
 
 <div
   class={[
-    inline ? "pt-3" : "sticky bottom-0 z-9 mt-auto min-h-14 px-6",
+    inline ? "min-w-0" : "sticky bottom-0 z-9 mt-auto min-h-14 px-6",
     "flex",
     "flex-wrap",
     "items-center",

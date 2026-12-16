@@ -44,6 +44,6 @@
 
 我负责三块：LRU 与 Clock 算法实现、3/4 帧轨迹与边界案例核对、对应实验证据整理，具体落位如下：
 
-**在证据链里**：我写的 `lru.ts` 与 `clock.ts` 输出统一的 `Step[]`（Clock 额外带 `refBits` 与 `pointer`），经 `src/common/algorithms/simulate.ts` 分派与 `computeStats` 汇总后交给前端渲染。3 帧与 4 帧共 4 张轨迹截图放在 `individual/3/assets/`（`LRU3.png`、`LRU4.png`、`Clock3.png`、`Clock4.png`），文字核对记录在 `evidence/成员三/README.md`。
+**在证据链里**：我写的 `lru.ts` 与 `clock.ts` 输出统一的 `Step[]`（Clock 额外带 `refBits` 与 `pointer`），经 `src/common/algorithms/simulate.ts` 分派与 `computeStats` 汇总后交给前端渲染。3 帧与 4 帧共 4 张轨迹截图放在 `individual/3/assets/`（`LRU3.png`、`LRU4.png`、`Clock3.png`、`Clock4.png`），文字核对记录在 `individual/3/实验证据记录.md`。
 
 **在网页里**：LRU 与 Clock 分别接入 `src/pages/lab/LruPanel.svelte`、`ClockPanel.svelte`，共用 `PagingPanel.svelte` 和 `FrameCell.svelte` 渲染页框格子、命中/缺页/淘汰提示与历史记录表；Clock 轨迹额外展示引用位数组与指针列，用于核对全 1 清零和指针绕回。Clock 的规则口径与 `src/common/algorithms/clockRules.ts` 保持一致，未私自改动。

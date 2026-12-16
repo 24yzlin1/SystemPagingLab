@@ -141,7 +141,10 @@ SystemPagingLab/
 │   │   ├── PlaybackBar.svelte
 │   │   └── SettingsDrawer.svelte
 │   └── lib/components/ui/          # shadcn-svelte 组件
-├── docs/                           # 页面分工与设计规范
+├── docs/                           # 小组文档
+│   ├── 小组报告.md                  # 小组报告正文（Markdown）
+│   ├── 模型交互记录.md              # 5 段关键模型交互汇总
+│   └── 证据索引.md                  # 统一证据索引
 ├── individual/                     # 数字子目录：个人实验记录 Markdown + assets 图片
 ├── splash.png
 ├── package.json
